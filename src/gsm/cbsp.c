@@ -528,6 +528,12 @@ static int cbsp_decode_cell_list(struct osmo_cbsp_cell_list *cl, void *ctx,
 		return -EINVAL;
 	}
 
+	/* remaining len must be a multiple of cell_id_size */
+	if ((len - 1) == 0 || (len - 1) % cell_id_size) {
+		osmo_cbsp_errstr = "cell list: malformed/empty";
+		return -EINVAL;
+	}
+
 	while (cur < buf + len) {
 		struct osmo_cbsp_cell_ent *ent = talloc_zero(ctx, struct osmo_cbsp_cell_ent);
 		unsigned int len_remain = len - (cur - buf);

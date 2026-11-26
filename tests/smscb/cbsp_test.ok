@@ -13,10 +13,10 @@ TC[3] PDU: 1000000404000303ffff
 TC[3] osmo_cbsp_decode() result: pass
 TC[4] 'CBSP RESET: Cell List (LAC, short)'
 TC[4] PDU: 1000000404000205ff
-TC[4] osmo_cbsp_decode() result: cell list: error decoding cell_id_union
+TC[4] osmo_cbsp_decode() result: cell list: malformed/empty
 TC[5] 'CBSP RESET: Cell List (LAC, missing)'
 TC[5] PDU: 1000000404000105
-TC[5] osmo_cbsp_decode() result: pass
+TC[5] osmo_cbsp_decode() result: cell list: malformed/empty
 TC[6] 'CBSP RESET: Cell List (malformed TLV)'
 TC[6] PDU: 100000040400ff05
 TC[6] osmo_cbsp_decode() result: error

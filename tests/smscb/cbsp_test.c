@@ -102,7 +102,7 @@ CBSP WRITE-REPLACE FAILURE
 		.hex_pdu = "1000000404000205ff",
 	},
 	{
-		/* XXX: CELL_IDENT_LAC with missing LAC => expected failure (passes) */
+		/* CELL_IDENT_LAC with missing LAC => failure */
 		.name = "CBSP RESET: Cell List (LAC, missing)",
 		.hex_pdu = "1000000404000105",
 	},
