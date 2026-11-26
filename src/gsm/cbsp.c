@@ -513,7 +513,8 @@ static int cbsp_decode_cell_list(struct osmo_cbsp_cell_list *cl, void *ctx,
 	if (buf == NULL) {
 		osmo_cbsp_errstr = "cell list: missing mandatory IE";
 		return -ENOENT;
-	} else if (len < 1) {
+	}
+	if (len < 1) {
 		osmo_cbsp_errstr = "cell list: too short";
 		return -EINVAL;
 	}
