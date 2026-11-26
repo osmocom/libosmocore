@@ -26,6 +26,14 @@
 #include <osmocom/gsm/protocol/gsm_48_049.h>
 #include <osmocom/gsm/cbsp.h>
 
+struct test_case {
+	const char *name;
+	const char *hex_pdu;
+	bool exp_failure;
+};
+
+static const struct test_case test_case_list[] = {
+	{
 /*
 CBSP WRITE-REPLACE FAILURE
  Message Type: WRITE-REPLACE FAILURE (3)
@@ -69,8 +77,45 @@ CBSP WRITE-REPLACE FAILURE
   Information Element Identifier: Channel Indicator (18)
   Channel Indicator: basic channel (0x00)
 */
-static const char write_repl_fail_with_failure_list[] =
-	"0300002c0e003103417009000f0009f1070018003003012711c3510f04000f0009f1070017002a09f1070018002a1200";
+		.name = "CBSP WRITE-REPLACE FAILURE",
+		.hex_pdu = "0300002c0e003103417009000f0009f1070018003003012711c3510f04000f0009f1070017002a09f1070018002a1200",
+	},
+	{
+		/* XXX: CELL_IDENT_BSS => empty cell list (fails) */
+		.name = "CBSP RESET: Cell List (BSS)",
+		.hex_pdu = "1000000404000106",
+	},
+	{
+		/* XXX: CELL_IDENT_NO_CELL is not listed in 3GPP TS 48.049, 8.2.6 (fails) */
+		.name = "CBSP RESET: Cell List (NO_CELL)",
+		.hex_pdu = "1000000404000103",
+	},
+	{
+		/* same as the previos one, but with trailing bytes (ignored) */
+		.name = "CBSP RESET: Cell List (NO_CELL) with trailing bytes",
+		.hex_pdu = "1000000404000303ffff",
+	},
+	{
+		/* CELL_IDENT_LAC with short LAC => failure */
+		.name = "CBSP RESET: Cell List (LAC, short)",
+		.hex_pdu = "1000000404000205ff",
+	},
+	{
+		/* XXX: CELL_IDENT_LAC with missing LAC => expected failure (passes) */
+		.name = "CBSP RESET: Cell List (LAC, missing)",
+		.hex_pdu = "1000000404000105",
+	},
+	{
+		/* CELL_IDENT_LAC with malformed length => failure */
+		.name = "CBSP RESET: Cell List (malformed TLV)",
+		.hex_pdu = "100000040400ff05",
+	},
+	{
+		/* unknown cell identification discriminator => failure */
+		.name = "CBSP RESET: Cell List (unknown discriminator)",
+		.hex_pdu = "100000040400010f",
+	},
+};
 
 static struct msgb *msgb_from_hex(unsigned int size, const char *hex)
 {
@@ -88,14 +133,25 @@ static void test_decode(void)
 
 	printf("=== %s start ===\n", __func__);
 
-	msg = msgb_from_hex(sizeof(write_repl_fail_with_failure_list),
-			    write_repl_fail_with_failure_list);
+	for (unsigned int i = 0; i < ARRAY_SIZE(test_case_list); i++) {
+		const struct test_case *tc = &test_case_list[i];
+		const char *verdict;
 
-	cbsp_dec = osmo_cbsp_decode(NULL, msg);
-	OSMO_ASSERT(cbsp_dec);
+		printf("TC[%u] '%s'\n", i, tc->name);
+		printf("TC[%u] PDU: %s\n", i, tc->hex_pdu);
 
-	talloc_free(cbsp_dec);
-	msgb_free(msg);
+		msg = msgb_from_hex(strlen(tc->hex_pdu), tc->hex_pdu);
+
+		cbsp_dec = osmo_cbsp_decode(NULL, msg);
+		if (cbsp_dec != NULL)
+			verdict = "pass";
+		else /* osmo_cbsp_errstr may be unset (NULL) */
+			verdict = osmo_cbsp_errstr ? : "error";
+		printf("TC[%u] osmo_cbsp_decode() result: %s\n", i, verdict);
+
+		talloc_free(cbsp_dec);
+		msgb_free(msg);
+	}
 
 	printf("=== %s end ===\n", __func__);
 }
