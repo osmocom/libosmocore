@@ -81,12 +81,13 @@ CBSP WRITE-REPLACE FAILURE
 		.hex_pdu = "0300002c0e003103417009000f0009f1070018003003012711c3510f04000f0009f1070017002a09f1070018002a1200",
 	},
 	{
-		/* XXX: CELL_IDENT_BSS => empty cell list (fails) */
+		/* CELL_IDENT_BSS => empty cell list */
 		.name = "CBSP RESET: Cell List (BSS)",
 		.hex_pdu = "1000000404000106",
 	},
 	{
-		/* XXX: CELL_IDENT_NO_CELL is not listed in 3GPP TS 48.049, 8.2.6 (fails) */
+		/* CELL_IDENT_NO_CELL is not listed in 3GPP TS 48.049, 8.2.6,
+		 * but we still parse it as an empty cell list */
 		.name = "CBSP RESET: Cell List (NO_CELL)",
 		.hex_pdu = "1000000404000103",
 	},

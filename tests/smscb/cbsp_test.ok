@@ -4,13 +4,13 @@ TC[0] PDU: 0300002c0e003103417009000f0009f1070018003003012711c3510f04000f0009f10
 TC[0] osmo_cbsp_decode() result: pass
 TC[1] 'CBSP RESET: Cell List (BSS)'
 TC[1] PDU: 1000000404000106
-TC[1] osmo_cbsp_decode() result: cell list: unexpected cell_id_size
+TC[1] osmo_cbsp_decode() result: pass
 TC[2] 'CBSP RESET: Cell List (NO_CELL)'
 TC[2] PDU: 1000000404000103
-TC[2] osmo_cbsp_decode() result: cell list: unexpected cell_id_size
+TC[2] osmo_cbsp_decode() result: pass
 TC[3] 'CBSP RESET: Cell List (NO_CELL) with trailing bytes'
 TC[3] PDU: 1000000404000303ffff
-TC[3] osmo_cbsp_decode() result: cell list: unexpected cell_id_size
+TC[3] osmo_cbsp_decode() result: pass
 TC[4] 'CBSP RESET: Cell List (LAC, short)'
 TC[4] PDU: 1000000404000205ff
 TC[4] osmo_cbsp_decode() result: cell list: error decoding cell_id_union
@@ -22,5 +22,5 @@ TC[6] PDU: 100000040400ff05
 TC[6] osmo_cbsp_decode() result: error
 TC[7] 'CBSP RESET: Cell List (unknown discriminator)'
 TC[7] PDU: 100000040400010f
-TC[7] osmo_cbsp_decode() result: cell list: unexpected cell_id_size
+TC[7] osmo_cbsp_decode() result: cell list: unexpected cell_id_discr
 === test_decode end ===

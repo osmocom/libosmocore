@@ -521,8 +521,10 @@ static int cbsp_decode_cell_list(struct osmo_cbsp_cell_list *cl, void *ctx,
 	cl->id_discr = *cur++;
 
 	cell_id_size = gsm0808_cell_id_size(cl->id_discr);
-	if (cell_id_size <= 0) {
-		osmo_cbsp_errstr = "cell list: unexpected cell_id_size";
+	if (cell_id_size == 0)
+		return 0; /* empty list, nothing to parse */
+	if (cell_id_size < 0) {
+		osmo_cbsp_errstr = "cell list: unexpected cell_id_discr";
 		return -EINVAL;
 	}
 
