@@ -115,6 +115,10 @@ int osmo_nri_v_limit_by_ranges(int16_t *nri_v, const struct osmo_nri_ranges *nri
 		total_values += OSMO_MIN(range_max, range->last) - range->first + 1;
 	}
 
+	/* No range value fits within nri_bitlen, so there is nothing to pick from. */
+	if (!total_values)
+		return -1;
+
 	/* Modulo the given NRI value by that, and pick that nth value from the given ranges.
 	 * (nri_ranges is pretty much guaranteed to be sorted and range_max checks thus would no longer be needed, but
 	 * just check them anyway.) */

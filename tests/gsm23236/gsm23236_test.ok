@@ -511,4 +511,14 @@ osmo_tmsi_nri_v_limit_by_ranges(0x00100000, 8) -> tmsi=0x001f0000 nri_v=31 rc=0 
 osmo_tmsi_nri_v_limit_by_ranges(0x00110000, 8) -> tmsi=0x00200000 nri_v=32 rc=0 ok
 osmo_tmsi_nri_v_limit_by_ranges(0x00120000, 8) -> tmsi=0x000a0000 nri_v=10 rc=0 ok
 
+test_nri_limit_by_ranges_no_fit()
+empty list:
+osmo_nri_v_limit_by_ranges(42, bitlen 8) -> nri_v=42 rc=-1 ok
+osmo_nri_ranges_add(300, 400) -> 0
+nri_ranges = {
+  { 300, 400 },
+};
+all ranges above the bitlen:
+osmo_nri_v_limit_by_ranges(42, bitlen 8) -> nri_v=42 rc=-1 ok
+
 pass

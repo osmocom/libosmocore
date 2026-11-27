@@ -594,6 +594,32 @@ void test_nri_limit_by_ranges(void)
 	}
 }
 
+void test_nri_limit_by_ranges_no_fit(void)
+{
+	struct osmo_nri_ranges *nri_ranges = osmo_nri_ranges_alloc(ctx);
+	printf("\n%s()\n", __func__);
+
+#define LIMIT_NO_FIT(BITLEN) do { \
+		int16_t nri_v = 42; \
+		int rc = osmo_nri_v_limit_by_ranges(&nri_v, nri_ranges, BITLEN); \
+		printf("osmo_nri_v_limit_by_ranges(42, bitlen %u) -> nri_v=%d rc=%d", BITLEN, nri_v, rc); \
+		if (rc < 0 && nri_v == 42) { \
+			printf(" ok\n"); \
+		} else { \
+			printf(" ERROR: expected nri_v=42 rc<0\n"); \
+			ok = false; \
+		} \
+	} while (0)
+
+	printf("empty list:\n");
+	LIMIT_NO_FIT(8);
+
+	ADD(300, 400);
+	printf("all ranges above the bitlen:\n");
+	LIMIT_NO_FIT(8);
+	talloc_free(nri_ranges);
+}
+
 int main(int argc, char **argv)
 {
 	ctx = talloc_named_const(NULL, 0, "nri_test");
@@ -603,6 +629,7 @@ int main(int argc, char **argv)
 	test_nri_range_validate();
 	test_nri_list();
 	test_nri_limit_by_ranges();
+	test_nri_limit_by_ranges_no_fit();
 
 	talloc_free(ctx);
 	if (!ok) {
