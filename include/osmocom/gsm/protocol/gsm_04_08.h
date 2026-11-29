@@ -2324,3 +2324,19 @@ enum gsm48_numbering_plan {
 	GSM48_NPI_CTS		= 11,
 	/* reserved */
 };
+
+/* Table 10.5.120 / 3GPP TS 24.008 Section 10.5.4.9 */
+enum gsm48_present_ind {
+	GSM48_PRES_ALLOW	= 0,
+	GSM48_PRES_RESTR	= 1,
+	GSM48_PRES_UNAVAIL	= 2,
+	/* reserved */
+};
+
+/* Table 10.5.120 / 3GPP TS 24.008 Section 10.5.4.9 */
+enum gsm48_screen_ind {
+	GSM48_SCRN_USER_NS	= 0,
+	GSM48_SCRN_USER_PASS	= 1,
+	GSM48_SCRN_USER_FAIL	= 2,
+	GSM48_SCRN_NETWORK	= 3,
+};
