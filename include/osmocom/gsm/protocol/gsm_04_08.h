@@ -2158,6 +2158,12 @@ enum gsm48_bcap_rrq {
 #define GSM48_BCAP_RRQ_SPARE_NETWORK_TO_MS GSM48_BCAP_RRQ_FR_ONLY
 };
 
+/* GSM 04.08 Bearer Capability: Structure field in octet 4 */
+enum gsm48_bcap_struct {
+	GSM48_BCAP_STRUCT_SDU_INTEG	= 0,
+	GSM48_BCAP_STRUCT_UNSTRUCT	= 3,
+};
+
 /* GSM 04.08 Bearer Capability: Rate Adaption */
 enum gsm48_bcap_ra {
 	GSM48_BCAP_RA_NONE	= 0,
@@ -2174,6 +2180,18 @@ enum gsm48_bcap_sig_access {
 	GSM48_BCAP_SA_X28_DP_UN	= 4,
 	GSM48_BCAP_SA_X28_NDP	= 5,
 	GSM48_BCAP_SA_X32	= 6,
+};
+
+/* GSM 04.08 Bearer Capability: Other Information Transfer Capability */
+enum gsm48_bcap_other_itcap {
+	GSM48_BCAP_OTHER_ITC_RDI	= 0,
+};
+
+/* GSM 04.08 Bearer Capability: Other Rate Adaption */
+enum gsm48_bcap_other_ra {
+	GSM48_BCAP_OTHER_RA_V120	= 0,
+	GSM48_BCAP_OTHER_RA_H223_H245	= 1,
+	GSM48_BCAP_OTHER_RA_PIAFS	= 2,
 };
 
 /* GSM 04.08 Bearer Capability: User Rate */
@@ -2243,6 +2261,15 @@ enum gsm48_bcap_fixed_net_user_rate {
 	GSM48_BCAP_FNUR_BT_33600	= 9,	/*!< 33.6 kbit/s bit transparent */
 	GSM48_BCAP_FNUR_I460_32000	= 10,	/*!< 32.0 kbit/s (according to ITU-T Rec. I.460) */
 	GSM48_BCAP_FNUR_V34_31200	= 11,	/*!< 31.2 kbit/s (according to ITU-T Rec. V.34) */
+};
+
+/* GSM 04.08 Bearer Capability: User Information Layer 2 Protocol */
+enum gsm48_bcap_uil2p {
+	GSM48_BCAP_UIL2P_X25_LINK	= 6,
+	GSM48_BCAP_UIL2P_XON_XOFF	= 8,
+	GSM48_BCAP_UIL2P_VIDEOTEX_PROF1	= 10,
+	GSM48_BCAP_UIL2P_COP_NO_FLCT	= 12,
+	GSM48_BCAP_UIL2P_X75_CAPI	= 13,
 };
 
 /*! GSM 04.08 Bearer Capability: Speech Version Indication
