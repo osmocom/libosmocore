@@ -103,9 +103,9 @@ static inline uint32_t osmo_jhash(const void *key, uint32_t length, uint32_t ini
 
 	/* All but the last block: affect some 32 bits of (a,b,c) */
 	while (length > 12) {
-		a += osmo_get_unaligned_cpu32(k);
-		b += osmo_get_unaligned_cpu32(k + 4);
-		c += osmo_get_unaligned_cpu32(k + 8);
+		a += osmo_load32le(k);
+		b += osmo_load32le(k + 4);
+		c += osmo_load32le(k + 8);
 		OSMO_JHASH_MIX(a, b, c);
 		length -= 12;
 		k += 12;

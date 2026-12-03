@@ -153,7 +153,7 @@ int gsm0808_dec_aoip_trasp_addr(struct sockaddr_storage *ss,
 
 		memcpy(&sin.sin_addr.s_addr, elem, IP_V4_ADDR_LEN);
 		elem += IP_V4_ADDR_LEN;
-		sin.sin_port = osmo_load16le(elem);
+		memcpy(&sin.sin_port, elem, IP_PORT_LEN);
 		elem += IP_PORT_LEN;
 
 		memcpy(ss, &sin, sizeof(sin));
@@ -164,7 +164,7 @@ int gsm0808_dec_aoip_trasp_addr(struct sockaddr_storage *ss,
 
 		memcpy(sin6.sin6_addr.s6_addr, elem, IP_V6_ADDR_LEN);
 		elem += IP_V6_ADDR_LEN;
-		sin6.sin6_port = osmo_load16le(elem);
+		memcpy(&sin6.sin6_port, elem, IP_PORT_LEN);
 		elem += IP_PORT_LEN;
 
 		memcpy(ss, &sin6, sizeof(sin6));
@@ -270,7 +270,7 @@ static int enc_speech_codec(struct msgb *msg,
 	case GSM0808_SCT_FR3:
 	case GSM0808_SCT_HR3:
 	case GSM0808_SCT_HR6:
-		msgb_put_u16(msg, osmo_ntohs(sc->cfg));
+		osmo_store16le(sc->cfg, msgb_put(msg, 2));
 		break;
 	case GSM0808_SCT_FR4:
 	case GSM0808_SCT_FR5:

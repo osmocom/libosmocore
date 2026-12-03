@@ -123,6 +123,7 @@ static void test_gsm0503_tch_afhs_decode_dtx(const sbit_t *bursts, size_t offset
 	uint8_t tch_data[128]; /* just to be safe */
 	int n_errors = 0, n_bits_total = 0;
 	int rc;
+	uint8_t dtx = *amr_last_dtx;
 
 	printf("Running %s(at offset=%zu): testing %s\n", __func__, offset, test_desc);
 
@@ -136,13 +137,14 @@ static void test_gsm0503_tch_afhs_decode_dtx(const sbit_t *bursts, size_t offset
 		rc = gsm0503_tch_afs_decode_dtx(&tch_data[0], &bursts[offset], false,
 						codec, codecs, &ul_ft, &ul_cmr,
 						&n_errors, &n_bits_total,
-						(uint8_t *)amr_last_dtx);
+						&dtx);
 	} else {
 		rc = gsm0503_tch_ahs_decode_dtx(&tch_data[0], &bursts[offset], false, false,
 						codec, codecs, &ul_ft, &ul_cmr,
 						&n_errors, &n_bits_total,
-						(uint8_t *)amr_last_dtx);
+						&dtx);
 	}
+	*amr_last_dtx = dtx;
 	printf(" ==> gsm0503_tch_a%cs_decode_dtx() yields '%s' (rc=%d, BER %d/%d)\n",
 	       full_rate ? 'f' : 'h', gsm0503_amr_dtx_frame_name(*amr_last_dtx),
 	       rc, n_errors, n_bits_total);

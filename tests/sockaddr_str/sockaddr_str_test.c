@@ -26,6 +26,8 @@
 #include <osmocom/core/sockaddr_str.h>
 #include <osmocom/core/utils.h>
 #include <netinet/in.h>
+#include <osmocom/core/endian.h>
+#include <osmocom/core/byteswap.h>
 
 struct osmo_sockaddr_str oip_data[] = {
 	{ .af = AF_INET, .ip = "1.2.3.4", .port = 5 },
@@ -159,8 +161,12 @@ void sockaddr_str_test_conversions(void)
 			uint32_t a = 0;
 
 			rc = osmo_sockaddr_str_to_32h(x, &a);
+			uint32_t dump_a = a;
+#if OSMO_IS_BIG_ENDIAN
+			dump_a = osmo_swab32(dump_a);
+#endif
 			printf("  osmo_sockaddr_str_to_32h() %s uint8_t[4]=[ %s]\n", rc_name(rc),
-			       osmo_hexdump((void*)&a, sizeof(a)));
+			       osmo_hexdump((void*)&dump_a, sizeof(dump_a)));
 
 			if (rc == 0) {
 				struct osmo_sockaddr_str back;
@@ -176,7 +182,11 @@ void sockaddr_str_test_conversions(void)
 			struct sockaddr_in a = {};
 
 			rc = osmo_sockaddr_str_to_sockaddr_in(x, &a);
-			printf("  osmo_sockaddr_str_to_sockaddr_in() %s sockaddr_in=%s\n", rc_name(rc), hexdump(a));
+			struct sockaddr_in dump_a = a;
+#if OSMO_IS_BIG_ENDIAN
+			dump_a.sin_family = osmo_swab16(dump_a.sin_family);
+#endif
+			printf("  osmo_sockaddr_str_to_sockaddr_in() %s sockaddr_in=%s\n", rc_name(rc), hexdump(dump_a));
 
 			if (rc == 0) {
 				struct osmo_sockaddr_str back;
@@ -192,7 +202,11 @@ void sockaddr_str_test_conversions(void)
 			struct sockaddr_in6 a = {};
 
 			rc = osmo_sockaddr_str_to_sockaddr_in6(x, &a);
-			printf("  osmo_sockaddr_str_to_sockaddr_in6() %s sockaddr_in6=%s\n", rc_name(rc), hexdump(a));
+			struct sockaddr_in6 dump_a = a;
+#if OSMO_IS_BIG_ENDIAN
+			dump_a.sin6_family = osmo_swab16(dump_a.sin6_family);
+#endif
+			printf("  osmo_sockaddr_str_to_sockaddr_in6() %s sockaddr_in6=%s\n", rc_name(rc), hexdump(dump_a));
 
 			if (rc == 0) {
 				struct osmo_sockaddr_str back;
@@ -208,7 +222,11 @@ void sockaddr_str_test_conversions(void)
 			struct sockaddr_storage a = {};
 
 			rc = osmo_sockaddr_str_to_sockaddr(x, &a);
-			printf("  osmo_sockaddr_str_to_sockaddr() %s sockaddr_storage=%s\n", rc_name(rc), hexdump(a));
+			struct sockaddr_storage dump_a = a;
+#if OSMO_IS_BIG_ENDIAN
+			dump_a.ss_family = osmo_swab16(dump_a.ss_family);
+#endif
+			printf("  osmo_sockaddr_str_to_sockaddr() %s sockaddr_storage=%s\n", rc_name(rc), hexdump(dump_a));
 
 			if (rc == 0) {
 				struct osmo_sockaddr_str back;

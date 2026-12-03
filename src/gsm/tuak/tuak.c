@@ -17,10 +17,10 @@
 
 #include <stdint.h>
 #include <string.h>
-#include <string.h>
 #include <errno.h>
 
 #include <osmocom/core/utils.h>
+#include <osmocom/core/bit64gen.h>
 
 #include "KeccakP-1600-3gpp.h"
 
@@ -56,6 +56,7 @@ static void tuak_core(uint8_t buf[200], const uint8_t *opc, uint8_t instance, co
 		      unsigned int keccac_iterations)
 {
 	unsigned int idx = 0;
+	uint64_t s[25];
 
 	PUSH_DATA(buf, idx, opc, 32);
 	buf[idx++] = instance;
@@ -71,8 +72,15 @@ static void tuak_core(uint8_t buf[200], const uint8_t *opc, uint8_t instance, co
 	memset(buf+idx, 0, 64); idx += 64;
 	OSMO_ASSERT(idx == 200);
 
+	for (unsigned int i = 0; i < 25; i++)
+		s[i] = osmo_load64le(buf + i * 8);
+
 	for (unsigned int i = 0; i < keccac_iterations; i++)
-		Keccak_f_64((uint64_t *) buf);
+		Keccak_f_64(s);
+
+	for (unsigned int i = 0; i < 25; i++)
+		osmo_store64le(s[i], buf + i * 8);
+
 }
 
 /**
