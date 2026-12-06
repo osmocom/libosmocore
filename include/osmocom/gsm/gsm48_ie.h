@@ -74,9 +74,9 @@ struct osmo_bcap_data {
 	uint8_t		uimi;
 	uint8_t		waiur;
 	/* fields from octet 6g */
-	ubit_t		accept_tch288;
-	ubit_t		accept_tch320;
-	ubit_t		accept_tch432;
+	ubit_t		accept_tchf288;
+	ubit_t		accept_tchf320;
+	ubit_t		accept_tchf432;
 	uint8_t		asymmetry;
 	/* fields from octet 7 */
 	uint8_t		uil2p;

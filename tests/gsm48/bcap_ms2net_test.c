@@ -88,11 +88,11 @@ static void print_decoded_bc_data(const struct osmo_bearer_cap *bc)
 			printf(" TCH/F9.6");
 		if (bcd->accept_tchf144)
 			printf(" TCH/F14.4");
-		if (bcd->accept_tch288)
+		if (bcd->accept_tchf288)
 			printf(" TCH/F28.8");
-		if (bcd->accept_tch320)
+		if (bcd->accept_tchf320)
 			printf(" TCH/F32.0");
-		if (bcd->accept_tch432)
+		if (bcd->accept_tchf432)
 			printf(" TCH/F43.2");
 		if (bcd->max_tch_minus1)
 			printf(" Max_TCH=%u", bcd->max_tch_minus1 + 1);

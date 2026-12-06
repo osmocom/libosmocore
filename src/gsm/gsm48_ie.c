@@ -658,9 +658,9 @@ static void bcap_hl_decode_data(struct osmo_bcap_data *hld,
 	}
 	/* fields from octet 6g */
 	if (lld->extent_of_6 >= 7) {
-		hld->accept_tch288 = (lld->octet_6_ext[6] & 0x40) >> 6;
-		hld->accept_tch320 = (lld->octet_6_ext[6] & 0x20) >> 5;
-		hld->accept_tch432 = (lld->octet_6_ext[6] & 0x10) >> 4;
+		hld->accept_tchf288 = (lld->octet_6_ext[6] & 0x40) >> 6;
+		hld->accept_tchf320 = (lld->octet_6_ext[6] & 0x20) >> 5;
+		hld->accept_tchf432 = (lld->octet_6_ext[6] & 0x10) >> 4;
 		hld->asymmetry = (lld->octet_6_ext[6] & 0x0C) >> 2;
 	}
 	/* fields from octet 7 */
@@ -834,9 +834,9 @@ static void bcap_hl_encode_data(struct osmo_bcap_data_ll *lld,
 		lld->octet_6_ext[5] |= hld->waiur;
 	lld->octet_6_ext[6] = 0;
 	if (for_ms) {
-		lld->octet_6_ext[6] |= hld->accept_tch288 << 6;
-		lld->octet_6_ext[6] |= hld->accept_tch320 << 5;
-		lld->octet_6_ext[6] |= hld->accept_tch432 << 4;
+		lld->octet_6_ext[6] |= hld->accept_tchf288 << 6;
+		lld->octet_6_ext[6] |= hld->accept_tchf320 << 5;
+		lld->octet_6_ext[6] |= hld->accept_tchf432 << 4;
 		lld->octet_6_ext[6] |= hld->asymmetry << 2;
 	}
 	bcap_enc_trim_6d_6g(lld, for_ms);
