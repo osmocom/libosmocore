@@ -1,0 +1,424 @@
+Testing BC-IE from MS: a0 
+Information transfer capability: 0 (speech)
+Radio channel req for v1 speech: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Speech version list: 0
+
+Testing BC-IE from MS: 20 02 80 
+Information transfer capability: 0 (speech)
+Radio channel req for v1 speech: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Speech version list: 2 0
+
+Testing BC-IE from MS: 60 02 00 81 
+Information transfer capability: 0 (speech)
+Radio channel req for v1 speech: 3 (FR preferred)
+Coding_std=0 Transfer_mode=0
+Speech version list: 2 0 1
+
+Testing BC-IE from MS: 60 04 05 02 00 81 
+Information transfer capability: 0 (speech)
+Radio channel req for v1 speech: 3 (FR preferred)
+Coding_std=0 Transfer_mode=0
+Speech version list: 4 5 2 0 1
+
+Testing BC-IE from MS: 60 04 02 00 05 81 
+Information transfer capability: 0 (speech)
+Radio channel req for v1 speech: 3 (FR preferred)
+Coding_std=0 Transfer_mode=0
+Speech version list: 4 2 0 5 1
+
+Testing BC-IE from MS: a2 b8 81 21 15 63 88 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=8
+
+Testing BC-IE from MS: a2 88 81 21 15 63 a8 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=8
+
+Testing BC-IE from MS: a2 b8 81 21 11 43 81 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=1
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=1
+
+Testing BC-IE from MS: a2 88 81 21 11 63 a1 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=1
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=1
+
+Testing BC-IE from MS: a2 b8 81 21 12 43 82 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=2
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=2
+
+Testing BC-IE from MS: a2 88 81 21 12 63 a2 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=2
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=2
+
+Testing BC-IE from MS: a2 b8 81 21 17 43 84 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=7
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=4
+
+Testing BC-IE from MS: a2 88 81 21 17 63 a4 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=7
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=4
+
+Testing BC-IE from MS: a2 b8 81 21 13 43 83 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=3
+
+Testing BC-IE from MS: a2 88 81 21 13 63 a3 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=3
+
+Testing BC-IE from MS: a2 b8 81 21 13 43 85 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=5
+
+Testing BC-IE from MS: a2 88 81 21 13 63 a5 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=5
+
+Testing BC-IE from MS: a2 b8 81 21 14 43 86 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=4
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=6
+
+Testing BC-IE from MS: a2 88 81 21 14 63 a6 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=4
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=6
+
+Testing BC-IE from MS: a2 b8 81 21 15 63 86 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=6
+
+Testing BC-IE from MS: a2 88 81 21 15 63 a6 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=6
+
+Testing BC-IE from MS: a2 b8 81 21 15 63 06 c0 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=6 OMT=2
+Re-encoding per MS rules produces different result: a2 b8 81 21 15 63 06 40 80 
+
+Testing BC-IE from MS: a2 88 81 21 15 63 26 c0 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=6 OMT=2
+Re-encoding per MS rules produces different result: a2 88 81 21 15 63 26 40 80 
+
+Testing BC-IE from MS: a2 b8 81 21 15 63 06 42 d0 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=6 OMT=2
+FNUR=2 TCH/F9.6 TCH/F14.4
+
+Testing BC-IE from MS: a2 88 81 21 15 63 26 42 50 82 
+Information transfer capability: 2 (modem emulation)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=6 OMT=2
+FNUR=2 TCH/F9.6 TCH/F14.4 WAIUR=2
+
+Testing BC-IE from MS: a1 b8 89 21 11 43 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=1
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+
+Testing BC-IE from MS: a1 88 89 21 11 63 a0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=1
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+
+Testing BC-IE from MS: a1 b8 89 21 12 43 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=2
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+
+Testing BC-IE from MS: a1 88 89 21 12 63 a0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=2
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+
+Testing BC-IE from MS: a1 b8 89 21 13 43 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+
+Testing BC-IE from MS: a1 88 89 21 13 63 a0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=3
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+
+Testing BC-IE from MS: a1 b8 89 21 14 43 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=4
+Octet 6b: IR=2 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+
+Testing BC-IE from MS: a1 88 89 21 14 63 a0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=4
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+
+Testing BC-IE from MS: a1 b8 89 21 15 63 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+
+Testing BC-IE from MS: a1 88 89 21 15 63 a0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+
+Testing BC-IE from MS: a1 b8 89 21 15 63 00 02 d0 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+FNUR=2 TCH/F9.6 TCH/F14.4
+
+Testing BC-IE from MS: a1 88 89 21 15 63 20 02 50 82 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=1 SAP=1
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+FNUR=2 TCH/F9.6 TCH/F14.4 WAIUR=2
+
+Testing BC-IE from MS: a1 c8 19 00 f0 21 15 63 20 01 50 81 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=1 S=0 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=3 Other_RA=0 SAP=1
+V.120 parameters: 0x70
+Octet 6: UIL1P=0 SA=1
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=1 MT=0
+FNUR=1 TCH/F9.6 TCH/F14.4 WAIUR=1
+
+Testing BC-IE from MS: a1 b8 19 88 20 15 63 00 08 80 
+Information transfer capability: 1 (UDI)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=3 Other_RA=1 SAP=1
+Octet 6: UIL1P=0 SA=0
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+FNUR=8
+
+Testing BC-IE from MS: a3 b8 81 20 15 63 80 
+Information transfer capability: 3 (fax)
+Radio channel req: 1 (FR only)
+Coding_std=0 Transfer_mode=0
+Octet 4: DC=0 S=3 DM=1 C=0 NIRR=0 E=0
+Octet 5: RA=0 SAP=1
+Octet 6: UIL1P=0 SA=0
+Octet 6a: NSB=0 N=0 NDB=1 UR=5
+Octet 6b: IR=3 NICT=0 NICR=0 NPB=3
+Octet 6c: CE=0 MT=0
+

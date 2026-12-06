@@ -1,0 +1,142 @@
+# Speech BC-IE as would be sent by a Phase 1 MS that supports FRv1 only
+A0
+
+# The following speech BC-IE specimen were captured from actual GSM MS
+# in Mother Mychaela's collection.
+
+# speech call from Ericsson I888
+20 02 80
+# speech call from TI Calypso platform, CHIPSET 8 w/o AMR
+60 02 00 81
+# speech call from TI Calypso platform, AMR-capable version
+60 04 05 02 00 81
+# speech call from Nokia C3-00
+60 04 02 00 05 81
+
+# The following data BC-IE specimen were sent by TI/FreeCalypso official
+# firmware for Calypso.  Noteworthy aspects where other MS implementations
+# may send different BC-IE for the same AT+CBST modes:
+#
+# - This platform does not support TCH/H for data, only TCH/F;
+# - NIRR is always sent as 0, meaning that this MS expects and requires
+#   TCH/F9.6 (or TCH/F14.4) for all NT modes, even for user data rates
+#   of 4.8 kbit/s or less.
+
+# Analog call to PSTN, autobauding modem.  Per GSM specs this mode is valid
+# only with non-transparent connection element, but TI's implementation
+# allows the invalid config of "autobauding transparent" to be sent as well.
+# AT+CBST=0,0,0
+A2 B8 81 21 15 63 88
+# AT+CBST=0,0,1
+A2 88 81 21 15 63 A8
+
+# Analog, 300 bit/s, V.21
+# AT+CBST=1,0,0
+A2 B8 81 21 11 43 81
+# AT+CBST=1,0,1
+A2 88 81 21 11 63 A1
+
+# Analog, 1.2 kbit/s, V.22
+# AT+CBST=2,0,0
+A2 B8 81 21 12 43 82
+# AT+CBST=2,0,1
+A2 88 81 21 12 63 A2
+
+# Analog, 1200/7 bit/s, V.23
+# AT+CBST=3,0,0
+A2 B8 81 21 17 43 84
+# AT+CBST=3,0,1
+A2 88 81 21 17 63 A4
+
+# Analog, 2.4 kbit/s, V.22bis
+# TI/FC AT+CBST=4,0,0
+A2 B8 81 21 13 43 83
+# TI/FC AT+CBST=4,0,1
+A2 88 81 21 13 63 A3
+
+# Analog, 2.4 kbit/s, V.26ter
+# TI/FC AT+CBST=5,0,0
+A2 B8 81 21 13 43 85
+# TI/FC AT+CBST=5,0,1
+A2 88 81 21 13 63 A5
+
+# Analog, 4.8 kbit/s, V.32
+# AT+CBST=6,0,0
+A2 B8 81 21 14 43 86
+# AT+CBST=6,0,1
+A2 88 81 21 14 63 A6
+
+# Analog, 9.6 kbit/s, V.32
+# AT+CBST=7,0,0
+A2 B8 81 21 15 63 86
+# AT+CBST=7,0,1
+A2 88 81 21 15 63 A6
+
+# Analog, 9.6 kbit/s, V.34
+# Note how TI's implementation fails to obey this sentence in 3GPP TS 24.008
+# section 10.5.4.5.1: "In the MS to network direction in case octet 6d is
+# included octet 6e shall also be included [...]".  The actual sensible
+# requirement is that if FNUR is set, then at least one TCH/F mode accepted
+# flag must be set, which requires sending octet 6e - but what if the MS
+# does not need to set FNUR because the user data rate is 9.6 kbit/s, covered
+# by classic UR parameter, but octet 6d is needed for OMT field?  In this
+# case TI's engineers decided there was no need to send octet 6e, and
+# apparently FTA testsuite of that day let them pass - but the black&white
+# word of the spec reads otherwise...
+# AT+CBST=12,0,0
+A2 B8 81 21 15 63 06 C0
+# AT+CBST=12,0,1
+A2 88 81 21 15 63 26 C0
+
+# Analog, 14.4 kbit/s, V.34
+# AT+CBST=14,0,0
+A2 B8 81 21 15 63 06 42 D0
+# AT+CBST=14,0,1
+A2 88 81 21 15 63 26 42 50 82
+
+# ISDN V.110, 300 bit/s
+# AT+CBST=65,0,0
+A1 B8 89 21 11 43 80
+# AT+CBST=65,0,1
+A1 88 89 21 11 63 A0
+
+# ISDN V.110, 1.2 kbit/s
+# AT+CBST=66,0,0
+A1 B8 89 21 12 43 80
+# AT+CBST=66,0,1
+A1 88 89 21 12 63 A0
+
+# ISDN V.110, 2.4 kbit/s
+# AT+CBST=68,0,0
+A1 B8 89 21 13 43 80
+# AT+CBST=68,0,1
+A1 88 89 21 13 63 A0
+
+# ISDN V.110, 4.8 kbit/s
+# AT+CBST=70,0,0
+A1 B8 89 21 14 43 80
+# AT+CBST=70,0,1
+A1 88 89 21 14 63 A0
+
+# ISDN V.110, 9.6 kbit/s
+# AT+CBST=71,0,0
+A1 B8 89 21 15 63 80
+# AT+CBST=71,0,1
+A1 88 89 21 15 63 A0
+
+# ISDN V.110, 14.4 kbit/s
+# AT+CBST=75,0,0
+A1 B8 89 21 15 63 00 02 D0
+# AT+CBST=75,0,1
+A1 88 89 21 15 63 20 02 50 82
+
+# Additional BC-IE specimen contributed by Vadim Yanitskiy in OS#6344.
+
+# V.120 call
+a1c81900f021156320015081
+
+# UMTS video call
+a1b81988201563000880
+
+# FAX call
+a3b88120156380

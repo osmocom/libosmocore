@@ -186,6 +186,12 @@ cat $abs_srcdir/gsm48/rest_octets_test.ok > expout
 AT_CHECK([$abs_top_builddir/tests/gsm48/rest_octets_test], [0], [expout], [ignore])
 AT_CLEANUP
 
+AT_SETUP([gsm48_bcap_ms2net])
+AT_KEYWORDS([gsm48_bcap_ms2net])
+cat $abs_srcdir/gsm48/bcap_ms2net_test.ok > expout
+AT_CHECK([$abs_top_builddir/tests/gsm48/bcap_ms2net_test $abs_srcdir/gsm48/bcap_ms2net_test.in], [0], [expout], [ignore])
+AT_CLEANUP
+
 AT_SETUP([gprs])
 AT_KEYWORDS([gprs])
 cat $abs_srcdir/gprs/gprs_test.ok > expout
