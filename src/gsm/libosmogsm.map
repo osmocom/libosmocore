@@ -437,6 +437,7 @@ gsm48_mi_to_string;
 gsm48_chan_mode_to_vamos;
 gsm48_chan_mode_to_non_vamos;
 osmo_gsm48_bcap_apply_ms_rules;
+osmo_gsm48_bcap_init;
 osmo_gsm48_decode_bcap;
 osmo_gsm48_encode_bcap;
 osmo_mobile_identity_to_str_buf;

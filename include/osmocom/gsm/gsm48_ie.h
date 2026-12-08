@@ -117,6 +117,7 @@ int gsm48_encode_bearer_cap(struct msgb *msg, int lv_only,
 	OSMO_DEPRECATED("Use osmo_gsm48_encode_bcap() instead");
 int osmo_gsm48_encode_bcap(struct msgb *msg, bool lv_only,
 			   const struct osmo_bearer_cap *bc, bool for_ms);
+int osmo_gsm48_bcap_init(struct osmo_bearer_cap *bc, enum gsm48_bcap_itcap itc);
 int osmo_gsm48_bcap_apply_ms_rules(struct osmo_bearer_cap *bc);
 /* decode 'call control cap' */
 int gsm48_decode_cccap(struct gsm_mncc_cccap *ccap, const uint8_t *lv);

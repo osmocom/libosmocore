@@ -889,6 +889,86 @@ int osmo_gsm48_encode_bcap(struct msgb *msg, bool lv_only,
 	return encode_bcap_ll(msg, lv_only, &lld);
 }
 
+static void bcap_data_set_default(struct osmo_bearer_cap *bc)
+{
+	/* Apply all BC parameter defaults listed in 3GPP TS 27.001 Table B.5.
+	 * For many parameters the zeroing memset does this job - now set
+	 * the remaining ones. */
+	bc->data.structure = GSM48_BCAP_STRUCT_UNSTRUCT;
+	bc->data.duplex = GSM48_BCAP_DUPLEX_FULL;
+	bc->data.sig_access = GSM48_BCAP_SA_I440_I450;
+	bc->data.stop_bits_ind = GSM48_BCAP_NSB_1;
+	bc->data.data_bits_ind = GSM48_BCAP_NDB_8;
+	bc->data.user_rate = GSM48_BCAP_UR_9600;
+	bc->data.interm_rate = GSM48_BCAP_IR_16k;
+	bc->data.parity = GSM48_BCAP_PAR_NONE;
+	/* Table B.5 does not list an official default for CE parameter,
+	 * but for S the default is listed as Unstructured.  Therefore,
+	 * default CE to Transparent to match. */
+	bc->data.transp = GSM48_BCAP_TR_TRANSP;
+}
+
+/*! Initialize bearer capability IE structure with sane defaults.
+ *  \param[out] bc High-level decoded BC-IE structure to be initialized.
+ *  \param[in] itc Information transfer capability for which the BC-IE
+ *  should be initialized.
+ *  \returns 0 on success; negative on error.
+ *
+ * The initialization consists principally of all parameters of 3GPP TS 27.001
+ * Table B.5 being set to the defaults listed in that table, but we also set
+ * some defaults of our own:
+ *
+ * - ITC of "other" means RDI, as no others are defined;
+ * - For UDI and RDI, Rate Adaption defaults to V.110;
+ * - For 3.1 kHz audio external to PLMN, Modem Type defaults to V.32;
+ * - SA defaults to Sync for fax and Async for all other data modes;
+ * - CE defaults to Transparent for all data modes.
+ *
+ * This API can be used by both MS and MSC, initializing BC-IE for both
+ * MS->network and network->MS directions.
+ */
+int osmo_gsm48_bcap_init(struct osmo_bearer_cap *bc, enum gsm48_bcap_itcap itc)
+{
+	memset(bc, 0, sizeof(struct osmo_bearer_cap));
+	bc->itc = itc;
+	bc->tmod = GSM48_BCAP_TMOD_CIRCUIT;
+	bc->coding = GSM48_BCAP_CODING_GSM_STD;
+	/* The only valid value in network->MS direction, and the safest
+	 * default in MS->network direction. */
+	bc->rrq = GSM48_BCAP_RRQ_FR_ONLY;
+
+	switch (itc) {
+	case GSM48_BCAP_ITCAP_SPEECH:
+		/* In network->MS direction, nothing more needs to be set.
+		 * In MS->network direction, the MS needs to fill in
+		 * whichever speech codec versions it supports, then call
+		 * osmo_gsm48_bcap_apply_ms_rules(). */
+		break;
+	case GSM48_BCAP_ITCAP_OTHER:
+		bc->data.other_itc = GSM48_BCAP_OTHER_ITC_RDI;
+		/* FALL THRU */
+	case GSM48_BCAP_ITCAP_UNR_DIG_INF:
+		bcap_data_set_default(bc);
+		bc->data.async = GSM48_BCAP_SA_ASYNC;
+		bc->data.rate_adaption = GSM48_BCAP_RA_V110_X30;
+		break;
+	case GSM48_BCAP_ITCAP_3k1_AUDIO:
+		bcap_data_set_default(bc);
+		bc->data.async = GSM48_BCAP_SA_ASYNC;
+		/* The default UR (official per GSM 07.01 Table B.5) is
+		 * 9.6 kbit/s.  The corresponding modem type is V.32. */
+		bc->data.modem_type = GSM48_BCAP_MT_V32;
+		break;
+	case GSM48_BCAP_ITCAP_FAX_G3:
+		bcap_data_set_default(bc);
+		bc->data.async = GSM48_BCAP_SA_SYNC;
+		break;
+	default:
+		return -EOPNOTSUPP;
+	}
+	return 0;
+}
+
 /*! Apply rules for MS->network direction to GSM 04.08 bearer capability IE
  *  prior to encoding.
  *  \param[in/out] bc High-level decoded BC-IE to be preened.
