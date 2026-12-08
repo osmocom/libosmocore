@@ -2164,6 +2164,12 @@ enum gsm48_bcap_struct {
 	GSM48_BCAP_STRUCT_UNSTRUCT	= 3,
 };
 
+/* GSM 04.08 Bearer Capability: Duplex mode field in octet 4 */
+enum gsm48_bcap_duplex {
+	GSM48_BCAP_DUPLEX_HALF	= 0,
+	GSM48_BCAP_DUPLEX_FULL	= 1,
+};
+
 /* GSM 04.08 Bearer Capability: Rate Adaption */
 enum gsm48_bcap_ra {
 	GSM48_BCAP_RA_NONE	= 0,
@@ -2192,6 +2198,24 @@ enum gsm48_bcap_other_ra {
 	GSM48_BCAP_OTHER_RA_V120	= 0,
 	GSM48_BCAP_OTHER_RA_H223_H245	= 1,
 	GSM48_BCAP_OTHER_RA_PIAFS	= 2,
+};
+
+/* GSM 04.08 Bearer Capability: Sync/Async indicator */
+enum gsm48_bcap_sync_async {
+	GSM48_BCAP_SA_SYNC	= 0,
+	GSM48_BCAP_SA_ASYNC	= 1,
+};
+
+/* GSM 04.08 Bearer Capability: Number of Stop Bits indicator */
+enum gsm48_bcap_num_sb {
+	GSM48_BCAP_NSB_1	= 0,
+	GSM48_BCAP_NSB_2	= 1,
+};
+
+/* GSM 04.08 Bearer Capability: Number of Data Bits indicator */
+enum gsm48_bcap_num_db {
+	GSM48_BCAP_NDB_7	= 0,
+	GSM48_BCAP_NDB_8	= 1,
 };
 
 /* GSM 04.08 Bearer Capability: User Rate */
