@@ -42,18 +42,74 @@
 #define TEST_START() printf("Running %s\n", __func__)
 
 static void *ctx = NULL;
-static unsigned file_bytes_write_compl = 0;
 
-/* Shared infrastructure - same as main test file */
+/* The exact way the kernel splits the stream into (partial) writes depends on
+ * the socket buffer accounting, which differs between architectures (e.g.
+ * sizeof(struct sk_buff) on 32-bit vs 64-bit), kernel versions and osmo_io
+ * backends.  Hence we must not print the per-write return values; instead we
+ * record what was queued, what was reported as written and what was received
+ * by the peer, and verify that all three match at the end. */
+#define STREAM_BUF_SIZE (32 * 1024)
+
+static uint8_t tx_buf[STREAM_BUF_SIZE];	/* data queued via osmo_iofd_write_msgb() */
+static size_t tx_len;
+static uint8_t rx_buf[STREAM_BUF_SIZE];	/* data received by the peer */
+static size_t rx_len;
+static size_t bytes_written;		/* sum of rc reported via write_cb */
+
 static void file_write_cb(struct osmo_io_fd *iofd, int rc, struct msgb *msg)
 {
-	printf("%s: write() returned rc=%d\n", osmo_iofd_get_name(iofd), rc);
-	if (rc < 0)
-		printf("%s: error: %s\n", osmo_iofd_get_name(iofd), strerror(-rc));
-	if (msg) {
-		printf("%s\n", osmo_hexdump(msgb_data(msg), msgb_length(msg)));
-		file_bytes_write_compl += msgb_length(msg);
+	if (rc < 0) {
+		printf("%s: write() returned rc=%d (%s)\n",
+		       osmo_iofd_get_name(iofd), rc, strerror(-rc));
+		return;
 	}
+
+	OSMO_ASSERT(msg != NULL);
+	OSMO_ASSERT(rc <= msgb_length(msg));
+	OSMO_ASSERT(bytes_written + rc <= tx_len);
+
+	/* Completions must be reported in order, for the data we queued */
+	if (memcmp(msgb_data(msg), &tx_buf[bytes_written], rc) != 0) {
+		printf("%s: write_cb data mismatch at offset %zu (rc=%d)\n",
+		       osmo_iofd_get_name(iofd), bytes_written, rc);
+	}
+
+	bytes_written += rc;
+}
+
+static void enqueue_msg(struct osmo_io_fd *iofd, size_t len, uint8_t pattern)
+{
+	struct msgb *msg;
+	int rc;
+
+	OSMO_ASSERT(tx_len + len <= sizeof(tx_buf));
+
+	msg = msgb_alloc(len, "qmsg");
+	OSMO_ASSERT(msg != NULL);
+	memset(msgb_put(msg, len), pattern, len);
+
+	rc = osmo_iofd_write_msgb(iofd, msg);
+	if (rc < 0) {
+		printf("osmo_iofd_write_msgb() failed: rc=%d\n", rc);
+		msgb_free(msg);
+		return;
+	}
+
+	memset(&tx_buf[tx_len], pattern, len);
+	tx_len += len;
+}
+
+/* Read up to max_len bytes from the peer's end of the socketpair */
+static ssize_t drain(int fd, size_t max_len)
+{
+	ssize_t rc;
+
+	OSMO_ASSERT(rx_len + max_len <= sizeof(rx_buf));
+	rc = read(fd, &rx_buf[rx_len], max_len);
+	if (rc > 0)
+		rx_len += rc;
+	return rc;
 }
 
 /* Test osmo_io behavior under network backpressure conditions.
@@ -67,7 +123,7 @@ static void test_backpressure_queue_handling(void)
 {
 	struct osmo_io_ops ioops;
 	struct osmo_io_fd *iofd;
-	struct msgb *msg;
+	bool emptied = false;
 	int fd[2] = { 0, 0 };
 	int rc;
 
@@ -103,18 +159,11 @@ static void test_backpressure_queue_handling(void)
 	osmo_iofd_register(iofd, fd[1]);
 
 	printf("Queueing messages to simulate network backpressure\n");
-	file_bytes_write_compl = 0;
-
-	char drain_buffer[512];
+	tx_len = rx_len = bytes_written = 0;
 
 	for (int i = 0; i < 10; i++) {
 		/* Add a message */
-		msg = msgb_alloc(1024, "qmsg");
-		memset(msgb_put(msg, 1024), 0xAA + (i % 16), 1024);
-
-		rc = osmo_iofd_write_msgb(iofd, msg);
-		if (rc != 0)
-			msgb_free(msg);
+		enqueue_msg(iofd, 1024, 0xAA + (i % 16));
 
 		/* Process events with explicit timeout */
 		for (int j = 0; j < 3; j++)
@@ -122,11 +171,7 @@ static void test_backpressure_queue_handling(void)
 
 		/* Drain to prevent saturation */
 		if (i % 3 == 0)
-			read(fd[0], drain_buffer, sizeof(drain_buffer));
-
-		/* Stop if we have sufficient queue buildup */
-		if (osmo_iofd_txqueue_len(iofd) >= 10)
-			break;
+			drain(fd[0], 512);
 
 		/* Add small delay to prevent overwhelming */
 		usleep(5000);  /* 5ms */
@@ -135,62 +180,49 @@ static void test_backpressure_queue_handling(void)
 	/* Add varied message sizes */
 
 	/* Add tiny messages that might create partially-filled msghdrs */
-	for (int i = 0; i < 10; i++) {
-		msg = msgb_alloc(50, "Tiny msg");
-		memset(msgb_put(msg, 50), 0xBB + i, 50);
-		rc = osmo_iofd_write_msgb(iofd, msg);
-		if (rc < 0)
-			msgb_free(msg);
-	}
+	for (int i = 0; i < 10; i++)
+		enqueue_msg(iofd, 50, 0xBB + i);
 
 	/* Add medium messages */
-	for (int i = 0; i < 10; i++) {
-		msg = msgb_alloc(500, "Medium msg");
-		memset(msgb_put(msg, 500), 0xCC + i, 500);
-		rc = osmo_iofd_write_msgb(iofd, msg);
-		if (rc < 0)
-			msgb_free(msg);
-	}
+	for (int i = 0; i < 10; i++)
+		enqueue_msg(iofd, 500, 0xCC + i);
 
 	/* Add large messages */
-	for (int i = 0; i < 5; i++) {
-		msg = msgb_alloc(1500, "qmsg_1500");
-		memset(msgb_put(msg, 1500), 0xDD + i, 1500);
-		rc = osmo_iofd_write_msgb(iofd, msg);
-		if (rc < 0)
-			msgb_free(msg);
-	}
+	for (int i = 0; i < 5; i++)
+		enqueue_msg(iofd, 1500, 0xDD + i);
 
-	printf("Queueing messages completed\n");
+	printf("Queueing messages completed: %zu bytes\n", tx_len);
 
 	/* Controlled draining to trigger dequeue with fill-up logic */
 	for (int iteration = 0; iteration < 500; iteration++) {
 		/* Drain TINY amounts to slowly unblock writes */
-		ssize_t drained = read(fd[0], drain_buffer, sizeof(drain_buffer));
-		if (drained > 0 && iteration % 20 == 0)
-			printf("Iteration %d: drained %zd bytes\n", iteration, drained);
+		drain(fd[0], 512);
 
 		/* Process events to trigger dequeue operations */
 		for (int j = 0; j < 3; j++)
 			osmo_select_main(1);
 
-		if (iteration % 25 == 0) {
-			printf("Iter %d: queue_len=%u, bytes_completed=%u\n",
-			       iteration, osmo_iofd_txqueue_len(iofd),
-			       file_bytes_write_compl);
-		}
-
 		/* Are we done yet? */
-		if (osmo_iofd_txqueue_len(iofd) == 0 && file_bytes_write_compl > 0) {
-			printf("Queue emptied at iteration %d\n", iteration);
+		if (osmo_iofd_txqueue_len(iofd) == 0 && bytes_written == tx_len) {
+			emptied = true;
 			break;
 		}
 
 		usleep(1000);  /* 1ms delay to control rate */
 	}
 
-	printf("Final: queue_len=%u, bytes_completed=%u\n",
-	       osmo_iofd_txqueue_len(iofd), file_bytes_write_compl);
+	printf("Queue emptied: %s\n", emptied ? "yes" : "no");
+
+	/* Read whatever is still pending in the socket buffer */
+	while (drain(fd[0], 512) > 0)
+		;
+
+	printf("Final: queue_len=%u\n", osmo_iofd_txqueue_len(iofd));
+	printf("Bytes queued=%zu, written=%zu, received=%zu\n",
+	       tx_len, bytes_written, rx_len);
+	printf("Received data %s queued data\n",
+	       (rx_len == tx_len && memcmp(rx_buf, tx_buf, tx_len) == 0) ?
+	       "matches" : "DOES NOT match");
 
 	/* Clean up */
 	osmo_iofd_free(iofd);

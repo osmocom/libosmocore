@@ -594,7 +594,7 @@ AT_CLEANUP
 AT_SETUP([osmo_io_backpressure (uring)])
 AT_KEYWORDS([osmo_io_backpressure (uring)])
 AT_SKIP_IF([ test "$ENABLE_URING" != "yes" || test "$ENABLE_URING_TESTS" != "yes" ])
-cat $abs_srcdir/osmo_io/osmo_io_backpressure_test_uring.ok > expout
+cat $abs_srcdir/osmo_io/osmo_io_backpressure_test.ok > expout
 AT_CHECK([LIBOSMO_IO_BACKEND=IO_URING $abs_top_builddir/tests/osmo_io/osmo_io_backpressure_test], [0], [expout], [ignore])
 AT_CLEANUP
 

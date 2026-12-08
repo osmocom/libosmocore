@@ -535,7 +535,6 @@ EXTRA_DIST = testsuite.at $(srcdir)/package.m4 $(TESTSUITE)		\
 	     gsm44021/frame_csd_test.ok \
 	     osmo_io/osmo_io_test.ok osmo_io/osmo_io_test.err \
 	     osmo_io/osmo_io_backpressure_test.ok \
-	     osmo_io/osmo_io_backpressure_test_uring.ok \
 	     soft_uart/soft_uart_test.ok \
 	     rlp/rlp_test.ok \
 	     socket/socket_sctp_test.ok socket/socket_sctp_test.err \
