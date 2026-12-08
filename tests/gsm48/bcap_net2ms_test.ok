@@ -1,0 +1,24 @@
+Incoming speech call
+BC-IE encoded value: a0 
+Test case passed
+
+Incoming fax call
+BC-IE encoded value: a3 b8 81 20 15 63 80 
+Test case passed
+
+ISDN V.110 call at 9.6 kbit/s, network prefers T
+BC-IE encoded value: a1 b8 89 21 15 63 c0 
+Test case passed
+
+ISDN V.110 call at 9.6 kbit/s, network prefers NT
+BC-IE encoded value: a1 88 89 21 15 63 e0 
+Test case passed
+
+ISDN V.110 call at 14.4 kbit/s, network prefers T
+BC-IE encoded value: a1 b8 89 21 15 63 40 82 
+Test case passed
+
+ISDN V.110 call at 14.4 kbit/s, network prefers NT
+BC-IE encoded value: a1 88 89 21 15 63 60 82 
+Test case passed
+

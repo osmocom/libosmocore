@@ -51,6 +51,7 @@ check_PROGRAMS = timer/timer_test sms/sms_test ussd/ussd_test		\
 		 it_q/it_q_test						\
 		 time_cc/time_cc_test					\
 		 gsm48/bcap_ms2net_test					\
+		 gsm48/bcap_net2ms_test					\
 		 gsm48/rest_octets_test					\
 		 base64/base64_test					\
 		 iuup/iuup_test						\
@@ -184,6 +185,9 @@ gsm0408_gsm0408_test_LDADD = $(top_builddir)/src/gsm/libosmogsm.la $(LDADD)
 
 gsm48_bcap_ms2net_test_SOURCES = gsm48/bcap_ms2net_test.c
 gsm48_bcap_ms2net_test_LDADD = $(top_builddir)/src/gsm/libosmogsm.la $(LDADD)
+
+gsm48_bcap_net2ms_test_SOURCES = gsm48/bcap_net2ms_test.c
+gsm48_bcap_net2ms_test_LDADD = $(top_builddir)/src/gsm/libosmogsm.la $(LDADD)
 
 gsm48_rest_octets_test_SOURCES = gsm48/rest_octets_test.c
 gsm48_rest_octets_test_LDADD = $(top_builddir)/src/gsm/libosmogsm.la $(LDADD)
@@ -517,6 +521,7 @@ EXTRA_DIST = testsuite.at $(srcdir)/package.m4 $(TESTSUITE)		\
 	     it_q/it_q_test.ok \
 	     time_cc/time_cc_test.ok \
 	     gsm48/bcap_ms2net_test.in gsm48/bcap_ms2net_test.ok \
+	     gsm48/bcap_net2ms_test.ok \
 	     gsm48/rest_octets_test.ok \
 	     base64/base64_test.ok \
 	     iuup/iuup_test.ok \
@@ -614,6 +619,8 @@ endif
 		1>$(srcdir)/gsm0408/gsm0408_test.ok
 	gsm48/bcap_ms2net_test $(srcdir)/gsm48/bcap_ms2net_test.in \
 		>$(srcdir)/gsm48/bcap_ms2net_test.ok
+	gsm48/bcap_net2ms_test \
+		>$(srcdir)/gsm48/bcap_net2ms_test.ok
 	gsm48/rest_octets_test \
 		>$(srcdir)/gsm48/rest_octets_test.ok
 	gprs/gprs_test \
