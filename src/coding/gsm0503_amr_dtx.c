@@ -261,16 +261,42 @@ static int detect_ahs_onset(int *n_errors, int *n_bits_total, const sbit_t *sbit
 	return -1;
 }
 
+/* If speech resumes while a SID_FIRST_P1 or SID_UPDATE frame is being sent, its odd
+ * coded bits are overwritten with an INH frame's marker; the even bits keep the
+ * original frame's marker. Both markers start at c(16): c(k) = IM(k - 16), k = 16..227
+ * (3GPP TS 45.003, chapters 3.10.2.2, 3.10.2.3 and 3.10.5). */
+static bool detect_ahs_inh_id_marker(int *n_errors, int *n_bits_total, const sbit_t *sbits,
+				     const ubit_t *even_id_marker, const ubit_t *odd_id_marker)
+{
+	unsigned int k;
+	int errors = 0;
+	int bits = 0;
+
+	for (k = 16; k < 228; k++) {
+		const ubit_t *id_marker = (k & 1) ? odd_id_marker : even_id_marker;
+
+		if (sbits[k] == 0 || id_marker[(k - 16) % 9] != S2U(sbits[k]))
+			errors++;
+		bits++;
+	}
+
+	*n_errors = errors;
+	*n_bits_total = bits;
+
+	/* Tolerate up to 1/8 errornous bits */
+	return *n_errors < *n_bits_total / 8;
+}
+
 /* Detect an HR AMR SID FIRST INHIBIT frame by its identification marker */
 static bool detect_ahs_sid_first_inh(int *n_errors, int *n_bits_total, const sbit_t *sbits)
 {
-	return detect_interleaved_ahs_id_marker(n_errors, n_bits_total, sbits, 33, 212, id_marker_1, 9);
+	return detect_ahs_inh_id_marker(n_errors, n_bits_total, sbits, id_marker_0, id_marker_1);
 }
 
 /* Detect an HR AMR SID UPDATE INHIBIT frame by its identification marker */
 static bool detect_ahs_sid_update_inh(int *n_errors, int *n_bits_total, const sbit_t *sbits)
 {
-	return detect_interleaved_ahs_id_marker(n_errors, n_bits_total, sbits, 33, 212, id_marker_0, 9);
+	return detect_ahs_inh_id_marker(n_errors, n_bits_total, sbits, id_marker_1, id_marker_0);
 }
 
 /*! Detect FR AMR DTX frame in unmapped, deinterleaved frame bits.
@@ -315,7 +341,7 @@ enum gsm0503_amr_dtx_frames gsm0503_detect_afs_dtx_frame(int *n_errors, int *n_b
  *  \param[out] n_bits_total number of checked bits.
  *  \param[out] mode_id codec ID (CMI or CMC/CMR).
  *  \param[out] mode_id codec mode ID (0..3 or -1).
- *  \param[in] sbits input soft-bits (456 bit).
+ *  \param[in] sbits input soft-bits (228 bit).
  *  \returns dtx frame type, */
 enum gsm0503_amr_dtx_frames gsm0503_detect_ahs_dtx_frame2(int *n_errors, int *n_bits_total,
 							  int *mode_id, const sbit_t *sbits)

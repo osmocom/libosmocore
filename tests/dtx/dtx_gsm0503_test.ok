@@ -25,3 +25,7 @@ Running test_gsm0503_tch_afhs_decode_dtx(at offset=0): testing tagging of FACCH/
  ==> gsm0503_tch_afs_decode_dtx() yields 'AMR_OTHER (audio)' (rc=-1, BER 456/456)
 Running test_gsm0503_tch_afhs_decode_dtx(at offset=0): testing tagging of FACCH/H
  ==> gsm0503_tch_ahs_decode_dtx() yields 'AMR_OTHER (audio)' (rc=-1, BER 456/456)
+Running test_gsm0503_tch_afhs_decode_dtx(at offset=0): testing detection of AHS_SID_FIRST_INH
+ ==> gsm0503_tch_ahs_decode_dtx() yields 'AHS_SID_FIRST_INH' (rc=0, BER 0/212)
+Running test_gsm0503_tch_afhs_decode_dtx(at offset=0): testing detection of AHS_SID_UPDATE_INH
+ ==> gsm0503_tch_ahs_decode_dtx() yields 'AHS_SID_UPDATE_INH' (rc=0, BER 0/212)

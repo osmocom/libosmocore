@@ -23,6 +23,8 @@
 #include <osmocom/core/utils.h>
 #include <osmocom/coding/gsm0503_coding.h>
 #include <osmocom/coding/gsm0503_amr_dtx.h>
+#include <osmocom/coding/gsm0503_interleaving.h>
+#include <osmocom/coding/gsm0503_mapping.h>
 
 /* Length of payload bits in a Normal Burst */
 #define BURST_PLEN	(57 * 2 + 2)
@@ -62,14 +64,16 @@ char sample_ahs_onset_frame[] =
 "111101011000101001010000111001000111011110000000011110001110010011011111100000101101101001101110011111010000000001010010110001101101110100000010011110101100010001011101101010000111100011101100111101011010100011110010110001001111100011001000011010000000000000001010010010000000000001000000000000100000000011001000000000000000100000101000000000000000010010000101010010000000000010101100111110101000110110011001000000000100100011001000001010000100100000001100"
 };
 
+/* SID_FIRST_P1 marker in the even bits, SID_FIRST_INH marker in the odd bits */
 char sample_sid_first_inh_frame[] =
     {
-"xBxBxBxBxBxBxBxBxBxBxBxBxBxBxBxBx1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0x0x0x0x1x1x0x1x1x0"
+"BBBBBBBBBBBBBBBB00011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100"
 };
 
+/* SID_UPDATE marker in the even bits, SID_UPDATE_INH marker in the odd bits */
 char sample_sid_update_inh_frame[] =
     {
-"xBxBxBxBxBxBxBxBxBxBxBxBxBxBxBxBx0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1x1x1x1x0x0x1x0x0x1"
+"BBBBBBBBBBBBBBBB11100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011010011100101100011"
 };
 
 unsigned int string_to_sbit(sbit_t *sbits, char *string)
@@ -245,6 +249,43 @@ static void test_gsm0503_tch_afhs_decode_dtx_facch(void)
 	OSMO_ASSERT(amr_last_dtx == AMR_OTHER);
 }
 
+static void test_gsm0503_tch_ahs_decode_dtx_inh(void)
+{
+	static const ubit_t id_marker_0[] = { 0, 1, 0, 0, 1, 1, 1, 1, 0 };
+	static const ubit_t id_marker_1[] = { 1, 0, 1, 1, 0, 0, 0, 0, 1 };
+	static const struct {
+		const char *desc;
+		const ubit_t *even; /* marker of the inhibited frame */
+		const ubit_t *odd; /* marker of the INH frame */
+	} frames[] = {
+		{ "detection of AHS_SID_FIRST_INH", id_marker_0, id_marker_1 },
+		{ "detection of AHS_SID_UPDATE_INH", id_marker_1, id_marker_0 },
+	};
+	enum gsm0503_amr_dtx_frames amr_last_dtx;
+	ubit_t cB[228], iB[4 * 114], ubursts[BURST_PLEN * 6]; /* 6 bursts, as a FACCH/H spans */
+	sbit_t bursts[BURST_PLEN * 6];
+	unsigned int i, k;
+
+	for (i = 0; i < ARRAY_SIZE(frames); i++) {
+		/* 3GPP TS 45.003, sections 3.10.2 and 3.10.5: the inhibited frame's
+		 * marker in the even bits, the INH frame's marker in the odd bits */
+		memset(&cB[0], 0, 16);
+		for (k = 16; k < 228; k++)
+			cB[k] = (k & 1 ? frames[i].odd : frames[i].even)[(k - 16) % 9];
+
+		/* Map the block onto four bursts as a TCH/HS block */
+		memset(&ubursts[0], 0, sizeof(ubursts));
+		gsm0503_tch_hr_interleave(&cB[0], &iB[0]);
+		for (k = 0; k < 4; k++)
+			gsm0503_tch_burst_map(&iB[k * 114], &ubursts[k * BURST_PLEN], NULL, k >> 1);
+		osmo_ubit2sbit(&bursts[0], &ubursts[0], sizeof(ubursts));
+
+		amr_last_dtx = AMR_OTHER;
+		test_gsm0503_tch_afhs_decode_dtx(&bursts[0], 0, &amr_last_dtx,
+						 false /* AHS */, frames[i].desc);
+	}
+}
+
 int main(int argc, char **argv)
 {
 	printf("FR AMR DTX FRAMES:\n");
@@ -261,6 +302,7 @@ int main(int argc, char **argv)
 
 	test_gsm0503_tch_afhs_decode_dtx_sid_update();
 	test_gsm0503_tch_afhs_decode_dtx_facch();
+	test_gsm0503_tch_ahs_decode_dtx_inh();
 
 	return EXIT_SUCCESS;
 }
