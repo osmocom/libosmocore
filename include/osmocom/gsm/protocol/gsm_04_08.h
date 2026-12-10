@@ -1792,7 +1792,9 @@ static inline const char *osmo_lu_type_name(uint8_t lu_type)
 #define GSM48_IE_AUX_STATUS	0x24	/* 10.5.4.4 */
 #define GSM48_IE_NOTIFY		0x27	/* 10.5.4.20 */
 #define GSM48_IE_KPD_FACILITY	0x2c	/* 10.5.4.17 */
+#define GSM48_IE_STREAM_ID	0x2d	/* 10.5.4.28 */
 #define GSM48_IE_SIGNAL		0x34	/* 10.5.4.23 */
+#define GSM48_IE_SUPP_CODEC_LST	0x40	/* 10.5.4.32 */
 #define GSM48_IE_CONN_BCD	0x4c	/* 10.5.4.13 */
 #define GSM48_IE_CONN_SUB	0x4d	/* 10.5.4.14 */
 #define GSM48_IE_CALLING_BCD	0x5c	/* 10.5.4.9 */
@@ -1814,6 +1816,10 @@ static inline const char *osmo_lu_type_name(uint8_t lu_type)
 
 /* Section 10.5.4.11 / Table 10.5.122 */
 #define GSM48_CAUSE_CS_GSM	0x60
+
+/* Section 10.5.4.32: System Identification (SysID) in the Supported Codec List, 3GPP TS 26.103 Section 6 */
+#define GSM48_SUPP_CODEC_SYSID_GSM	0x00
+#define GSM48_SUPP_CODEC_SYSID_UMTS	0x04
 
 /* Section 9.1.2 / Table 9.3 */
 /* RR elements */
