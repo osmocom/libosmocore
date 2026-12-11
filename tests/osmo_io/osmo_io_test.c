@@ -355,6 +355,91 @@ static void test_segmentation(void)
 		osmo_select_main(1);
 }
 
+int segmentation_grow_segmentation_cb(struct osmo_io_fd *iofd, struct msgb *msg)
+{
+	printf("%s: %s() msgb_len=%u returning %d\n", osmo_iofd_get_name(iofd), __func__,
+	       msgb_length(msg), 12);
+	/* We should never be asked to segment an empty msgb */
+	OSMO_ASSERT(msgb_length(msg) > 0);
+	return 12;
+}
+
+static void segmentation_grow_read_cb(struct osmo_io_fd *iofd, int rc, struct msgb *msg)
+{
+	printf("%s: %s() msg with rc=%d msgb_len=%d\n", osmo_iofd_get_name(iofd), __func__, rc,
+	       msg ? msgb_length(msg) : -1);
+	OSMO_ASSERT(rc >= 0);
+	OSMO_ASSERT(msg);
+	if (msgb_length(msg) > 0)
+		printf("%s\n", osmo_hexdump(msgb_data(msg), msgb_length(msg)));
+	talloc_free(msg);
+	if (rc == 0) {
+		file_eof_read = true;
+		osmo_iofd_unregister(iofd);
+	}
+}
+
+/* Test that a segment spanning more than one read(), which requires the pending
+ * msgb to be grown, does not cause the segmentation_cb to be called with an
+ * empty msgb once the segment was handled. */
+static void test_segmentation_grow_pending(void)
+{
+	struct osmo_io_fd *iofd;
+	struct msgb *msg;
+	int fd[2] = { 0, 0 };
+	int rc;
+	struct osmo_io_ops ioops;
+
+	TEST_START();
+
+	rc = pipe(fd);
+	OSMO_ASSERT(rc == 0);
+
+	printf("Enable write\n");
+	ioops = (struct osmo_io_ops){ .write_cb = file_write_cb };
+	iofd = osmo_iofd_setup(ctx, fd[1], "seg_iofd", OSMO_IO_FD_MODE_READ_WRITE, &ioops, NULL);
+	osmo_iofd_register(iofd, fd[1]);
+
+	msg = msgb_alloc(12, "Test data");
+	memcpy(msgb_put(msg, 12), TESTDATA, 12);
+	osmo_iofd_write_msgb(iofd, msg);
+	file_bytes_write_compl = 0;
+	for (int i = 0; i < 128; i++) {
+		if (file_bytes_write_compl == 12)
+			break;
+		osmo_select_main(1);
+		usleep(100 * 1000);
+	}
+	fflush(stdout);
+	OSMO_ASSERT(file_bytes_write_compl == 12);
+
+	osmo_iofd_close(iofd);
+
+	/* Read buffer of 6 bytes, segment of 12 bytes: the 2nd read() does not fit
+	 * into the pending msgb, which then needs to be re-allocated (grown). */
+	printf("Enable read\n");
+	osmo_iofd_set_alloc_info(iofd, 6, 0);
+	osmo_iofd_register(iofd, fd[0]);
+	ioops = (struct osmo_io_ops){ .read_cb = segmentation_grow_read_cb,
+				      .segmentation_cb2 = segmentation_grow_segmentation_cb };
+	rc = osmo_iofd_set_ioops(iofd, &ioops);
+	OSMO_ASSERT(rc == 0);
+	file_eof_read = false;
+	for (int i = 0; i < 128; i++) {
+		if (file_eof_read)
+			break;
+		osmo_select_main(1);
+		usleep(100 * 1000);
+	}
+	fflush(stdout);
+	OSMO_ASSERT(file_eof_read);
+
+	osmo_iofd_free(iofd);
+
+	for (int i = 0; i < 128; i++)
+		osmo_select_main(1);
+}
+
 static int segmentation_uint16_max_segmentation_cb_return_val = 4;
 int segmentation_uint16_max_segmentation_cb(struct osmo_io_fd *iofd, struct msgb *msg)
 {
@@ -676,6 +761,7 @@ int main(int argc, char *argv[])
 	test_segmentation_cb_requests_segment_too_big(0);
 	test_segmentation_cb_requests_segment_too_big(320);
 	test_segmentation_cb_propagate_error_to_read_cb();
+	test_segmentation_grow_pending();
 
 	return EXIT_SUCCESS;
 }

@@ -151,11 +151,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=0
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -165,13 +161,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=20000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -181,11 +171,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=40000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -195,13 +181,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=60000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -211,13 +191,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=80000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -227,11 +201,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=100000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -241,13 +211,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=120000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -257,13 +221,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=140000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -273,11 +231,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=160000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -287,13 +241,7 @@ seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_read_cb() msg with rc=3000 msgb_len=10000 completed=180000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
-seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
 seg_iofd: segmentation_uint16_max_segmentation_cb() returning 10000
@@ -307,9 +255,6 @@ seg_iofd: write() returned rc=65535
 seg_iofd: write() returned rc=65535
 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 2b 
 Enable read
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
@@ -330,9 +275,6 @@ seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 6
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
-seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
 seg_iofd: segmentation_cb_requests_segment_too_big_read_cb() msg with rc=-71 msgb_len=65215 error: Protocol error
 Running test_segmentation_cb_propagate_error_to_read_cb
 Enable write
@@ -341,3 +283,13 @@ seg_iofd: write() returned rc=12
 Enable read
 seg_iofd: segmentation_cb() returning -ENOBUFS
 seg_iofd: propagate_read_cb() msg with rc=-105 msgb_len=6 error: No buffer space available
+Running test_segmentation_grow_pending
+Enable write
+seg_iofd: write() returned rc=12
+01 02 03 04 05 06 07 08 09 0a 0b 0c 
+Enable read
+seg_iofd: segmentation_grow_segmentation_cb() msgb_len=6 returning 12
+seg_iofd: segmentation_grow_segmentation_cb() msgb_len=12 returning 12
+seg_iofd: segmentation_grow_read_cb() msg with rc=6 msgb_len=12
+01 02 03 04 05 06 07 08 09 0a 0b 0c 
+seg_iofd: segmentation_grow_read_cb() msg with rc=0 msgb_len=0

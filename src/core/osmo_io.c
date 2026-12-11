@@ -468,7 +468,7 @@ static struct msgb *iofd_prepare_handle_segmentation(struct osmo_io_fd *iofd, st
 	memcpy(msgb_put(iofd->pending, append_bytes),
 	       msgb_data(in_msg),
 	       append_bytes);
-	if (OSMO_LIKELY(msgb_length(in_msg) == 0)) {
+	if (OSMO_LIKELY(msgb_length(in_msg) == append_bytes)) {
 		msgb_free(in_msg);
 		return NULL;
 	}
