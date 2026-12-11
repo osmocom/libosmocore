@@ -521,7 +521,7 @@ static void iofd_handle_segmented_read(struct osmo_io_fd *iofd, int rc, struct m
 			 * Once that's done, it doesn't expect to receive any more events,
 			 * so discard it: */
 			if (!IOFD_FLAG_ISSET(iofd, IOFD_FLAG_FD_REGISTERED))
-				return;
+				goto exit_free;
 
 		} else { /* IOFD_SEG_ACT_DEFER */
 			if (OSMO_UNLIKELY(errno != EAGAIN)) {
@@ -529,7 +529,7 @@ static void iofd_handle_segmented_read(struct osmo_io_fd *iofd, int rc, struct m
 				msg = iofd->pending;
 				iofd->pending = NULL;
 				_call_read_cb(iofd, -errno, msg);
-				return;
+				goto exit_free;
 			}
 			if (OSMO_UNLIKELY(msgb_length(iofd->pending) == iofd_msgb_length_max(iofd))) {
 				LOGPIO(iofd, LOGL_ERROR,
@@ -539,10 +539,19 @@ static void iofd_handle_segmented_read(struct osmo_io_fd *iofd, int rc, struct m
 				msg = iofd->pending;
 				iofd->pending = NULL;
 				_call_read_cb(iofd, -EPROTO, msg);
-				return;
+				goto exit_free;
 			}
 		}
 	} while (res == IOFD_SEG_ACT_HANDLE_MORE || OSMO_UNLIKELY(tail_msg));
+	return;
+
+exit_free:
+	/* Discard any received data not processed yet.  tail_msg is still valid here even
+	 * if the user called osmo_iofd_free() from read_cb(): it is allocated from the iofd's
+	 * talloc context, and freeing the iofd is deferred while IOFD_FLAG_IN_CALLBACK is set.
+	 * msg was passed to read_cb(), so it must not be tail_msg (prevent double free). */
+	OSMO_ASSERT(msg != tail_msg);
+	msgb_free(tail_msg);
 }
 
 /*! completion handler: Internal function called by osmo_io_backend after a given I/O operation has completed

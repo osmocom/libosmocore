@@ -544,6 +544,20 @@ static void test_segmentation_uint16_max(unsigned segment_len, unsigned msgb_all
 		osmo_select_main(1);
 }
 
+static void iofd_count_msgbs_cb(const void *ptr, int depth, int max_depth, int is_ref, void *priv)
+{
+	if (depth == 1 && !is_ref && strcmp(talloc_get_name(ptr), "osmo_io_msgb") == 0)
+		(*(unsigned int *)priv)++;
+}
+
+/* Count msgbs allocated by osmo_io which are (still) owned by the given iofd */
+static unsigned int iofd_count_msgbs(const struct osmo_io_fd *iofd)
+{
+	unsigned int count = 0;
+	talloc_report_depth_cb(iofd, 0, 1, iofd_count_msgbs_cb, &count);
+	return count;
+}
+
 unsigned segmentation_cb_requests_segment_too_big_segmentation_cb_headroom;
 int segmentation_cb_requests_segment_too_big_segmentation_cb(struct osmo_io_fd *iofd, struct msgb *msg)
 {
@@ -636,6 +650,14 @@ static void test_segmentation_cb_requests_segment_too_big(unsigned msgb_alloc_in
 	}
 	fflush(stdout);
 	OSMO_ASSERT(file_eof_read);
+
+	/* Let any in-flight read I/O complete (io_uring), then verify that the data which did not
+	 * fit into the max sized pending msgb (tail_msg) was not leaked: */
+	for (int i = 0; i < 128; i++)
+		osmo_select_main(1);
+	unsigned int leaked = iofd_count_msgbs(iofd);
+	printf("%s: %u msgb(s) left allocated\n", osmo_iofd_get_name(iofd), leaked);
+	OSMO_ASSERT(leaked == 0);
 
 	osmo_iofd_free(iofd);
 

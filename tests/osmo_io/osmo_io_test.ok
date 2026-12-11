@@ -261,6 +261,7 @@ seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 6
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65536
 seg_iofd: segmentation_cb_requests_segment_too_big_read_cb() msg with rc=-71 msgb_len=65535 error: Protocol error
+seg_iofd: 0 msgb(s) left allocated
 Running test_segmentation_cb_requests_segment_too_big
 Enable write
 seg_iofd: write() returned rc=65535
@@ -276,6 +277,7 @@ seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 6
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
 seg_iofd: segmentation_cb_requests_segment_too_big_segmentation_cb() returning 65216
 seg_iofd: segmentation_cb_requests_segment_too_big_read_cb() msg with rc=-71 msgb_len=65215 error: Protocol error
+seg_iofd: 0 msgb(s) left allocated
 Running test_segmentation_cb_propagate_error_to_read_cb
 Enable write
 seg_iofd: write() returned rc=12
