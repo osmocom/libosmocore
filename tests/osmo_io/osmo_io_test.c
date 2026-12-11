@@ -570,8 +570,9 @@ static void propagate_read_cb(struct osmo_io_fd *iofd, int rc, struct msgb *msg)
 	printf("%s: %s() msg with rc=%d msgb_len=%d error: %s\n", osmo_iofd_get_name(iofd), __func__, rc,
 	       msg ? msgb_length(msg) : -1, strerror(-rc));
 	OSMO_ASSERT(rc == -ENOBUFS);
-	if (msg)
-		talloc_free(msg);
+	/* The pending data must be passed to the user, not leaked */
+	OSMO_ASSERT(msg);
+	talloc_free(msg);
 
 	file_eof_read = true;
 	osmo_iofd_close(iofd);

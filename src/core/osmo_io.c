@@ -528,7 +528,7 @@ static void iofd_handle_segmented_read(struct osmo_io_fd *iofd, int rc, struct m
 				/* Pass iofd->Pending to user app for debugging purposes: */
 				msg = iofd->pending;
 				iofd->pending = NULL;
-				_call_read_cb(iofd, -errno, iofd->pending);
+				_call_read_cb(iofd, -errno, msg);
 				return;
 			}
 			if (OSMO_UNLIKELY(msgb_length(iofd->pending) == iofd_msgb_length_max(iofd))) {
