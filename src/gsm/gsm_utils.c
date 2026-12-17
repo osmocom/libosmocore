@@ -330,6 +330,7 @@ int gsm_septet_pack2(uint8_t *result, size_t result_size, const uint8_t *rdata, 
 	uint8_t cb, nb;
 	int shift = 0;
 	uint8_t *data = malloc(septet_len + 1);
+	OSMO_ASSERT(data != NULL);
 
 	if (padding) {
 		shift = 7 - padding;
@@ -402,9 +403,19 @@ int gsm_7bit_encode_n(uint8_t *result, size_t n, const char *data, int *octets)
 	int y = 0;
 	int o;
 	size_t max_septets = n * 8 / 7;
+	size_t data_len = strlen(data);
+	uint8_t *rdata;
+
+	/* nothing to encode */
+	if (data_len == 0) {
+		if (octets)
+			*octets = 0;
+		return 0;
+	}
 
 	/* prepare for the worst case, every character expanding to two bytes */
-	uint8_t *rdata = malloc(strlen(data) * 2);
+	rdata = malloc(data_len * 2);
+	OSMO_ASSERT(rdata != NULL);
 	y = gsm_septet_encode(rdata, data);
 
 	if (y > max_septets) {
