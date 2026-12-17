@@ -312,6 +312,20 @@ static void test_enc_large_msg(void)
 	}
 }
 
+/* Every possible input character must be covered by the lookup table */
+static void test_septet_encode_last_char(void)
+{
+	uint8_t septets[2] = { 0x42, 0x42 };
+	int rc;
+
+	printf("\nRunning %s\n", __func__);
+
+	/* 0xff has no representation in the GSM 7-bit default alphabet */
+	rc = gsm_septet_encode(&septets[0], "\xff");
+	printf("gsm_septet_encode(0xff) returned %d: %s\n",
+	       rc, osmo_hexdump(&septets[0], sizeof(septets)));
+}
+
 int main(int argc, char** argv)
 {
 	printf("SMS testing\n");
@@ -443,6 +457,7 @@ int main(int argc, char** argv)
 	test_octet_return();
 	test_gen_oa();
 	test_enc_large_msg();
+	test_septet_encode_last_char();
 
 	printf("OK\n");
 	return 0;
