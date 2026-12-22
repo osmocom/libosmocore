@@ -27,7 +27,9 @@ struct gsm48_classmark1 {
 #endif
 } __attribute__ ((packed));
 
-/* Chapter 10.5.1.6 */
+/* Chapter 10.5.1.6
+ * NOTE: Octet 5 of "Mobile station classmark 2" TLV (the 3rd octet in this struct)
+ * may be omitted in Phase 1 phones (GSM 04.08 Release 3.14.0) */
 struct gsm48_classmark2 {
 #if OSMO_IS_LITTLE_ENDIAN
 	uint8_t pwr_lev:3,
