@@ -522,6 +522,10 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_CN_DOMAIN_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "CN Domain length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->cn_domain = *value;
 			break;
 
@@ -537,6 +541,10 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_CURRENT_RAT_TYPE_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "RAT Type length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->current_rat_type = *value;
 			break;
 
@@ -550,6 +558,10 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_SESSION_STATE_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "Session State length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->session_state = *value;
 			break;
 
@@ -559,6 +571,10 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_SM_RP_MR_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "SM RP MR length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->sm_rp_mr = value;
 			break;
 
@@ -580,14 +596,26 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_SM_RP_MMS_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "SM RP MMS length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->sm_rp_mms = value;
 			break;
 
 		case OSMO_GSUP_SM_RP_CAUSE_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "SM RP Cause length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->sm_rp_cause = value;
 			break;
 
 		case OSMO_GSUP_SM_ALERT_RSN_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "SM Alert RSN length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->sm_alert_rsn = *value;
 			break;
 
@@ -601,6 +629,10 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_MESSAGE_CLASS_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "Message Class length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->message_class = value[0];
 			break;
 
@@ -621,22 +653,39 @@ int osmo_gsup_decode(const uint8_t *const_data, size_t data_len,
 			break;
 
 		case OSMO_GSUP_CAUSE_RR_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "Cause RR length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->cause_rr = value[0];
 			gsup_msg->cause_rr_set = true;
 			break;
 
 		case OSMO_GSUP_CAUSE_BSSAP_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "Cause BSSAP length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->cause_bssap = value[0];
 			gsup_msg->cause_bssap_set = true;
 			break;
 
 		case OSMO_GSUP_CAUSE_SM_IE:
+			if (value_len < 1) {
+				LOGP(DLGSUP, LOGL_ERROR, "Cause SM length < 1 received\n");
+				return -GMM_CAUSE_COND_IE_ERR;
+			}
 			gsup_msg->cause_sm = value[0];
 			break;
 
 		case OSMO_GSUP_NUM_VECTORS_REQ_IE:
-			if (gsup_msg->message_type == OSMO_GSUP_MSGT_SEND_AUTH_INFO_REQUEST)
+			if (gsup_msg->message_type == OSMO_GSUP_MSGT_SEND_AUTH_INFO_REQUEST) {
+				if (value_len < 1) {
+					LOGP(DLGSUP, LOGL_ERROR, "Num Vectors Req length < 1 received\n");
+					return -GMM_CAUSE_COND_IE_ERR;
+				}
 				gsup_msg->num_auth_vectors = value[0];
+			}
 			break;
 
 		default:
