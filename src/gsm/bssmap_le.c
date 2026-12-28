@@ -807,7 +807,7 @@ int osmo_bssap_le_dec(struct bssap_le_pdu *pdu, struct osmo_bssap_le_err **err, 
 	if (msgb_l2len(msg) < sizeof(*h))
 		BSSAP_LE_DEC_ERR(-EINVAL, "message too short for header");
 	check_len = msgb_l2len(msg) - sizeof(*h);
-	if (h->length < check_len)
+	if (h->length > check_len)
 		BSSAP_LE_DEC_ERR(-EINVAL, "message truncated, header length (%u) longer than message (%u)",
 				 h->length, check_len);
 

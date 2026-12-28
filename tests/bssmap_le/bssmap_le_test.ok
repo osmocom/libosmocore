@@ -10,3 +10,11 @@
 [8] CONNECTION ORIENTED INFORMATON: ok (encoded len = 13)
 [9] CONNECTION ORIENTED INFORMATON: ok (encoded len = 10)
 [10] PERFORM LOCATION REQUEST: ok (encoded len = 25)
+--- test_bssap_le_dec_length
+[0] exact length: rc = 0 (no error)
+[1] trailing octets: rc = 0 (no error)
+[2] length + 1: rc = -22 (Error decoding BSSAP-LE: message truncated, header length (5) longer than message (4))
+[3] length 0xff: rc = -22 (Error decoding BSSAP-LE: message truncated, header length (255) longer than message (4))
+[4] header only: rc = -22 (Error decoding BSSAP-LE: message truncated, header length (1) longer than message (0))
+[5] zero length: rc = -22 (Error decoding BSSAP-LE: Error decoding BSSMAP-LE: zero length)
+[6] truncated header: rc = -22 (Error decoding BSSAP-LE: message too short for header)

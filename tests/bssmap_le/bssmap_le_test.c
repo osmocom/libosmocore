@@ -1,4 +1,6 @@
+#include <errno.h>
 #include <stdio.h>
+#include <string.h>
 
 #include <osmocom/core/utils.h>
 #include <osmocom/gsm/bssmap_le.h>
@@ -200,8 +202,49 @@ loop_end:
 	}
 }
 
+static void test_bssap_le_dec_length(void)
+{
+	static const struct {
+		const char *name;
+		uint8_t data[8];
+		size_t len;
+		int rc;
+	} tests[] = {
+		{ "exact length",	{ 0x00, 0x04, 0x30, 0x04, 0x01, 0x00 }, 6, 0 },
+		{ "trailing octets",	{ 0x00, 0x04, 0x30, 0x04, 0x01, 0x00, 0x2b, 0x2b }, 8, 0 },
+		{ "length + 1",		{ 0x00, 0x05, 0x30, 0x04, 0x01, 0x00 }, 6, -EINVAL },
+		{ "length 0xff",	{ 0x00, 0xff, 0x30, 0x04, 0x01, 0x00 }, 6, -EINVAL },
+		{ "header only",	{ 0x00, 0x01 }, 2, -EINVAL },
+		{ "zero length",	{ 0x00, 0x00 }, 2, -EINVAL },
+		{ "truncated header",	{ 0x00 }, 1, -EINVAL },
+	};
+	int i;
+
+	printf("--- %s\n", __func__);
+
+	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+		struct osmo_bssap_le_err *err = NULL;
+		struct bssap_le_pdu pdu;
+		struct msgb *msg;
+		int rc;
+
+		/* no tailroom, so that ASan can catch out-of-bounds reads */
+		msg = msgb_alloc(tests[i].len, __func__);
+		OSMO_ASSERT(msg);
+		msg->l2h = msgb_put(msg, tests[i].len);
+		memcpy(msg->l2h, tests[i].data, tests[i].len);
+
+		rc = osmo_bssap_le_dec(&pdu, &err, msg, msg);
+		printf("[%d] %s: rc = %d (%s)\n", i, tests[i].name, rc, err ? err->logmsg : "no error");
+		OSMO_ASSERT(rc == tests[i].rc);
+
+		msgb_free(msg);
+	}
+}
+
 int main(int argc, char **argv)
 {
 	test_bssmap_le_enc_dec();
+	test_bssap_le_dec_length();
 	return 0;
 }
