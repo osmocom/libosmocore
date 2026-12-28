@@ -223,7 +223,8 @@ static void test_bssap_le_dec_length(void)
 	printf("--- %s\n", __func__);
 
 	for (i = 0; i < ARRAY_SIZE(tests); i++) {
-		struct osmo_bssap_le_err *err = NULL;
+		struct osmo_bssap_le_err stale = {};
+		struct osmo_bssap_le_err *err = &stale;
 		struct bssap_le_pdu pdu;
 		struct msgb *msg;
 		int rc;
@@ -237,6 +238,7 @@ static void test_bssap_le_dec_length(void)
 		rc = osmo_bssap_le_dec(&pdu, &err, msg, msg);
 		printf("[%d] %s: rc = %d (%s)\n", i, tests[i].name, rc, err ? err->logmsg : "no error");
 		OSMO_ASSERT(rc == tests[i].rc);
+		OSMO_ASSERT(err != &stale);
 
 		msgb_free(msg);
 	}

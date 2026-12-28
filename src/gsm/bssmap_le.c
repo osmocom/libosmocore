@@ -800,6 +800,8 @@ int osmo_bssap_le_dec(struct bssap_le_pdu *pdu, struct osmo_bssap_le_err **err, 
 	} while(0)
 
 	memset(pdu, 0x00, sizeof(*pdu));
+	if (err)
+		*err = NULL;
 
 	h = msgb_l2(msg);
 	if (!h)
