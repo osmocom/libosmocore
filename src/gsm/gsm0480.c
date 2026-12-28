@@ -242,7 +242,8 @@ int gsm0480_extract_ie_by_tag(const struct gsm48_hdr *hdr, uint16_t msg_len,
 			      uint8_t **ie, uint16_t *ie_len, uint8_t ie_tag)
 {
 	uint8_t pdisc, msg_type;
-	uint8_t *tlv, len;
+	uint8_t *tlv;
+	uint16_t len;
 
 	/* Init external variables */
 	*ie_len = 0;
@@ -270,6 +271,10 @@ int gsm0480_extract_ie_by_tag(const struct gsm48_hdr *hdr, uint16_t msg_len,
 	case GSM0480_MTYPE_REGISTER:
 		/* Iterate over TLV-based IEs */
 		while (len > 2) {
+			/* Make sure that the IE fits into the message */
+			if (tlv[1] > len - 2)
+				return -EINVAL;
+
 			if (tlv[0] == ie_tag) {
 				*ie_len = tlv[1];
 				*ie = tlv + 2;
@@ -295,6 +300,10 @@ int gsm0480_extract_ie_by_tag(const struct gsm48_hdr *hdr, uint16_t msg_len,
 
 		/* Mandatory LV-based Facility IE */
 		if (len < 2)
+			return -EINVAL;
+
+		/* Make sure that the IE fits into the message */
+		if (tlv[0] > len - 1)
 			return -EINVAL;
 
 		*ie_len = tlv[0];

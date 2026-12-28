@@ -19,6 +19,7 @@
 #include <osmocom/core/logging.h>
 #include <osmocom/gsm/gsm0480.h>
 #include <osmocom/gsm/gsm_utils.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -194,6 +195,80 @@ static void test_extract_ie_by_tag(void)
 	printf("\n");
 }
 
+/* The length of an IE must not exceed the length of the message */
+static void test_extract_ie_by_tag_overflow(void)
+{
+	static const struct {
+		const char *name;
+		uint8_t data[8];
+		size_t len;
+		uint8_t ie_tag;
+		int rc;
+		int ie_len;
+	} tests[] = {
+		{ "REGISTER, exact length",
+		  { 0x0b, 0x3b, 0x1c, 0x01, 0x00 }, 5, GSM0480_IE_FACILITY, 0, 1 },
+		{ "REGISTER, matching IE too long by one",
+		  { 0x0b, 0x3b, 0x1c, 0x02, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+		{ "REGISTER, matching IE too long",
+		  { 0x0b, 0x3b, 0x1c, 0xff, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+		{ "REGISTER, preceding IE too long",
+		  { 0x0b, 0x3b, 0x7f, 0x40, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+		{ "RELEASE COMPLETE, matching IE too long",
+		  { 0x0b, 0x2a, 0x1c, 0x02, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+		{ "RELEASE COMPLETE, preceding IE too long",
+		  { 0x0b, 0x2a, 0x08, 0x40, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+		{ "FACILITY, exact length",
+		  { 0x0b, 0x3a, 0x02, 0x00, 0x00 }, 5, GSM0480_IE_FACILITY, 0, 2 },
+		{ "FACILITY, IE too long by one",
+		  { 0x0b, 0x3a, 0x03, 0x00, 0x00 }, 5, GSM0480_IE_FACILITY, -EINVAL, 0 },
+	};
+	int i;
+
+	printf("[i] Testing gsm0480_extract_ie_by_tag() against an oversized IE length\n");
+
+	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+		uint8_t *data, *ie;
+		uint16_t ie_len;
+		int rc;
+
+		/* exact size, so that ASan can catch out-of-bounds reads */
+		data = malloc(tests[i].len);
+		OSMO_ASSERT(data != NULL);
+		memcpy(data, tests[i].data, tests[i].len);
+
+		rc = gsm0480_extract_ie_by_tag((struct gsm48_hdr *)data, tests[i].len,
+					       &ie, &ie_len, tests[i].ie_tag);
+		printf("[?] %s: rc=%d, len=%u\n", tests[i].name, rc, ie_len);
+		OSMO_ASSERT(rc == tests[i].rc);
+		OSMO_ASSERT(ie_len == tests[i].ie_len);
+		OSMO_ASSERT((ie != NULL) == (rc == 0));
+
+		free(data);
+	}
+
+	printf("\n");
+}
+
+/* An IE located behind the first 255 octets must be found, too */
+static void test_extract_ie_by_tag_long_msg(void)
+{
+	uint8_t data[2 + 2 + 255 + 3] = { 0x0b, 0x3b, 0x7e, 0xff };
+	uint16_t ie_len;
+	uint8_t *ie;
+	int rc;
+
+	printf("[i] Testing gsm0480_extract_ie_by_tag() with a long message\n");
+
+	memcpy(&data[259], "\x7f\x01\x00", 3);
+	rc = gsm0480_extract_ie_by_tag((struct gsm48_hdr *)data, sizeof(data),
+				       &ie, &ie_len, GSM0480_IE_SS_VERSION);
+	OSMO_ASSERT(rc == 0);
+	OSMO_ASSERT(ie == &data[261] && ie_len == 1);
+
+	printf("\n");
+}
+
 static void test_parse_facility_ie(void)
 {
 	struct ss_request req;
@@ -260,6 +335,8 @@ int main(int argc, char **argv)
 
 	/* Test gsm0480_extract_ie_by_tag() */
 	test_extract_ie_by_tag();
+	test_extract_ie_by_tag_overflow();
+	test_extract_ie_by_tag_long_msg();
 
 	/* Test gsm0480_parse_facility_ie() */
 	test_parse_facility_ie();
