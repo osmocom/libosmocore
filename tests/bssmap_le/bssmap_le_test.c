@@ -244,9 +244,42 @@ static void test_bssap_le_dec_length(void)
 	}
 }
 
+static void test_bssap_le_dec_null_err(void)
+{
+	static const struct {
+		const char *name;
+		uint8_t data[7];
+		size_t len;
+	} tests[] = {
+		{ "invalid BSSLAP APDU",	{ 0x00, 0x05, 0x2a, 0x49, 0x00, 0x01, 0x01 }, 7 },
+		{ "invalid location estimate",	{ 0x00, 0x04, 0x2d, 0x45, 0x01, 0xf0 }, 6 },
+	};
+	int i;
+
+	printf("--- %s\n", __func__);
+
+	for (i = 0; i < ARRAY_SIZE(tests); i++) {
+		struct bssap_le_pdu pdu;
+		struct msgb *msg;
+		int rc;
+
+		msg = msgb_alloc(tests[i].len, __func__);
+		OSMO_ASSERT(msg);
+		msg->l2h = msgb_put(msg, tests[i].len);
+		memcpy(msg->l2h, tests[i].data, tests[i].len);
+
+		rc = osmo_bssap_le_dec(&pdu, NULL, msg, msg);
+		printf("[%d] %s: rc = %d\n", i, tests[i].name, rc);
+		OSMO_ASSERT(rc == -EINVAL);
+
+		msgb_free(msg);
+	}
+}
+
 int main(int argc, char **argv)
 {
 	test_bssmap_le_enc_dec();
 	test_bssap_le_dec_length();
+	test_bssap_le_dec_null_err();
 	return 0;
 }

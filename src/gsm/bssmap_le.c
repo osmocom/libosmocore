@@ -401,8 +401,9 @@ static int osmo_bssmap_le_ie_dec_apdu(struct bsslap_pdu *bsslap,
 					  "Error decoding BSSLAP%s%s",
 					  bsslap_err && bsslap_err->logmsg ? ": " : "",
 					  bsslap_err && bsslap_err->logmsg ? bsslap_err->logmsg : "");
-			(*err)->bsslap_err = bsslap_err;
-			return (*err)->rc;
+			if (err)
+				(*err)->bsslap_err = bsslap_err;
+			return bsslap_err ? bsslap_err->rc : -EINVAL;
 		}
 		return 0;
 	case BSSMAP_LE_APDU_PROT_LLP:
@@ -464,8 +465,9 @@ static int osmo_bssmap_le_ie_dec_gad(union gad_raw *gad,
 				  "Error decoding GAD%s%s",
 				  gad_err && gad_err->logmsg ? ": " : "",
 				  gad_err && gad_err->logmsg ? gad_err->logmsg : "");
-		(*err)->gad_err = gad_err;
-		return (*err)->rc;
+		if (err)
+			(*err)->gad_err = gad_err;
+		return gad_err ? gad_err->rc : -EINVAL;
 	}
 	return 0;
 }

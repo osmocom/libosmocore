@@ -18,3 +18,6 @@
 [4] header only: rc = -22 (Error decoding BSSAP-LE: message truncated, header length (1) longer than message (0))
 [5] zero length: rc = -22 (Error decoding BSSAP-LE: Error decoding BSSMAP-LE: zero length)
 [6] truncated header: rc = -22 (Error decoding BSSAP-LE: message too short for header)
+--- test_bssap_le_dec_null_err
+[0] invalid BSSLAP APDU: rc = -22
+[1] invalid location estimate: rc = -22
