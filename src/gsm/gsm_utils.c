@@ -215,10 +215,20 @@ int gsm_7bit_decode_n_hdr(char *text, size_t n, const uint8_t *user_data, uint8_
 
 	/* skip the user data header */
 	if (ud_hdr_ind) {
+		/* there must be at least the UDH length field */
+		if (septet_l == 0) {
+			*text = '\0';
+			return 0;
+		}
 		/* get user data header length + 1 (for the 'user data header length'-field) */
 		shift = ((user_data[0] + 1) * 8) / 7;
 		if ((((user_data[0] + 1) * 8) % 7) != 0)
 			shift++;
+		/* the user data header must not exceed the user data */
+		if (shift > septet_l) {
+			*text = '\0';
+			return 0;
+		}
 		septet_l = septet_l - shift;
 	}
 

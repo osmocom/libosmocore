@@ -326,6 +326,51 @@ static void test_septet_encode_last_char(void)
 	       rc, osmo_hexdump(&septets[0], sizeof(septets)));
 }
 
+/* The UDH must not exceed the length of User Data */
+static void test_decode_udh_overflow(void)
+{
+	static const struct {
+		uint8_t septet_len;
+		uint8_t udhl;
+		int nchars;
+	} tests[] = {
+		{ 8, 0x01, 5 },		/* UDH takes 3 septets */
+		{ 8, 0x05, 1 },		/* UDH takes 7 septets */
+		{ 8, 0x06, 0 },		/* UDH takes 8 septets, no text */
+		{ 8, 0x07, 0 },		/* UDH takes 10 septets */
+		{ 8, 0xc0, 0 },
+		{ 8, 0xff, 0 },
+		{ 1, 0x00, 0 },		/* UDH takes 2 septets */
+		{ 0, 0x00, 0 },		/* no User Data at all */
+	};
+
+	printf("\nRunning %s\n", __func__);
+
+	for (unsigned int i = 0; i < ARRAY_SIZE(tests); i++) {
+		size_t len = gsm_get_octet_len(tests[i].septet_len);
+		char text[256];
+		uint8_t *data;
+		int nchars;
+
+		/* exact size, so that ASan can catch out-of-bounds reads */
+		data = malloc(len);
+		OSMO_ASSERT(len == 0 || data != NULL);
+		if (len > 0) {
+			memset(data, 0x00, len);
+			data[0] = tests[i].udhl;
+		}
+
+		memset(text, 0x42, sizeof(text));
+		nchars = gsm_7bit_decode_n_hdr(text, sizeof(text), data, tests[i].septet_len, 1);
+		printf("septet_len=%u, udhl=0x%02x: %d characters\n",
+		       tests[i].septet_len, tests[i].udhl, nchars);
+		OSMO_ASSERT(nchars == tests[i].nchars);
+		OSMO_ASSERT(text[nchars] == '\0');
+
+		free(data);
+	}
+}
+
 int main(int argc, char** argv)
 {
 	printf("SMS testing\n");
@@ -458,6 +503,7 @@ int main(int argc, char** argv)
 	test_gen_oa();
 	test_enc_large_msg();
 	test_septet_encode_last_char();
+	test_decode_udh_overflow();
 
 	printf("OK\n");
 	return 0;

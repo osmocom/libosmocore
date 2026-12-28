@@ -37,4 +37,14 @@ gsm_7bit_encode_n(len=250) used 219 octets in the buffer (expected 219): OK
 
 Running test_septet_encode_last_char
 gsm_septet_encode(0xff) returned 1: ff 42 
+
+Running test_decode_udh_overflow
+septet_len=8, udhl=0x01: 5 characters
+septet_len=8, udhl=0x05: 1 characters
+septet_len=8, udhl=0x06: 0 characters
+septet_len=8, udhl=0x07: 0 characters
+septet_len=8, udhl=0xc0: 0 characters
+septet_len=8, udhl=0xff: 0 characters
+septet_len=1, udhl=0x00: 0 characters
+septet_len=0, udhl=0x00: 0 characters
 OK
